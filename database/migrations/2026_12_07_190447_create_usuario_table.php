@@ -18,7 +18,7 @@ return new class extends Migration
             $table->string('senha')->unique;
             $table->string('e-mail');
             $table->string('cpf', 11)->unique;
-            $table->id('tipo_usuario');
+            $table->string('tipo_usuario');
             $table->bolean('status')->default(true);
             $table->timestamps();
         });

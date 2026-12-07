@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('nome_usuario', 100);
             $table->date('data_nascimento');
-            $table->string('senha');
+            $table->string('senha')->unique();
             $table->string('email')->unique();
             $table->string('cpf', 11)->unique();
             $table->string('tipo_usuario');

@@ -18,7 +18,7 @@ return new class extends Migration
             $table->string('senha')->unique();
             $table->string('email')->unique();
             $table->string('cpf', 11)->unique();
-            $table->enum('adm', 'funcionario','rge')->default('geral');
+            $table->enum('tipo_usuario', ['adm', 'funcionario','rge'])->default('geral');
             $table->boolean('status')->default(true);
             $table->timestamps();
         });

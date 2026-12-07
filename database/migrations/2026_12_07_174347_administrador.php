@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('Administrador', function (Blueprint $table) {
+        Schema::create('Usuarios', function (Blueprint $table) {
             $table->id();
             $table->string('queue')->index();
             $table->longText('payload');

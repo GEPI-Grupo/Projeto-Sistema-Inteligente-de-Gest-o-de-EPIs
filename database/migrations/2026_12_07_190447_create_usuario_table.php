@@ -12,14 +12,14 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('usuario', function (Blueprint $table) {
-            $table->id()->primary();
-            $table->sting('nome_usuario', 100);
-            $table->dateTime('data_nascimento');
-            $table->string('senha')->unique;
-            $table->string('e-mail');
-            $table->string('cpf', 11)->unique;
+            $table->id();
+            $table->string('nome_usuario', 100);
+            $table->date('data_nascimento');
+            $table->string('senha');
+            $table->string('email')->unique();
+            $table->string('cpf', 11)->unique();
             $table->string('tipo_usuario');
-            $table->bolean('status')->default(true);
+            $table->boolean('status')->default(true);
             $table->timestamps();
         });
     }
@@ -29,6 +29,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('usurio');
+        Schema::dropIfExists('usuario');
     }
 };

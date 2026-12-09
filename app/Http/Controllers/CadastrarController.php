@@ -1,6 +1,6 @@
 <?php 
 namespace App\Http\Controllers;
-
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 
 class CadastrarController extends Controller
@@ -10,7 +10,7 @@ class CadastrarController extends Controller
     return view('cadastrar.cadastrar');
  } 
 
- function doCadastrar()
+ function docadastrar()
  {
     $nome = "";
     $data_nascimento = "";

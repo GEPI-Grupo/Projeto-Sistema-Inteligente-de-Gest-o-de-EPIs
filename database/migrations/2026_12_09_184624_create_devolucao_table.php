@@ -15,10 +15,10 @@ return new class extends Migration
             $table->id('id_devolucao');
 
             //chave estrangeira (FK)
-            $table->unsignedBigInteger('idUsuarios');
-            $table->foreign('idUsuarios')
+            $table->unsignedBigInteger('idUsuario');
+            $table->foreign('idUsuario')
                 ->references('id_usuario')
-                ->on('usuarios')
+                ->on('usuario')
                 ->onDelete('restrict');
 
 

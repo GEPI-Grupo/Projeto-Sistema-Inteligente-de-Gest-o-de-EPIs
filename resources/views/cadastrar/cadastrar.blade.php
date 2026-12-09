@@ -1,35 +1,63 @@
+<?php
+
+
+
+?>
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cadastrar</title>
 </head>
+
 <body>
     <section class="container">
         <div>
+            <?php if (session('sucesso')): ?>
+                <p style="color: green;"><?php echo htmlspecialchars(session('sucesso')); ?></p>
+            <?php endif; ?>
+
+            <?php if ($errors->any()): ?>
+                <ul style="color: red;">
+                    <?php foreach ($errors->all() as $erro): ?>
+                        <li><?php echo htmlspecialchars($erro); ?></li>
+                    <?php endforeach; ?>
+                </ul>
+            <?php endif; ?>
+
             <form action="{{ route('cadastrar') }}" method="POST">
                 <label for="nome">Nome</label>
                 <input type="text" id="nome" name="nome" maxlength="100" value="nome" required>
+                
                 <label for="senha">Senha</label>
                 <input type="password" id="senha" name="senha" value="senha" maxlength="150" required>
+                
                 <label for="data_nascimento">Data Nascimento</label>
                 <input type="date" id="data" name="data_nascimento" value="data_nascimento" required>
+                
                 <label for="email">E-mail</label>
-                <input type="email" id="email" name="email" value="email" maxlength="150" required >
+                <input type="email" id="email" name="email" value="email" maxlength="150" required>
+                
                 <label for="cpf">CPF</label>
                 <input type="text" id="cpf" name="cpf" value="cpf" maxlength="12" required>
+                
                 <label for="Tipo">Tipo</label>
-              <select name="tipo" id="tipo">
-                <option value="">selecionar</option>
-                <option value="administardor"></option>
-                <option value="re"></option>
-                <option value=""></option>
-              </select>
-                <label for="Status"></label>
-                <input type="radio"  >                                                            
+                <select name="tipo" id="tipo">
+                    <option value="">selecionar</option>
+                    <option value="adm">Administrardor</option>
+                    <option value="rge">Gestor</option>
+                    <option value="funcionario">Funcionario</option>
+                </select>
+
+                <label for="Status">Status</label>
+                <input type="radio" value="ativo">
+                <input type="radio" value="inativo">
             </form>
         </div>
     </section>
 </body>
+
 </html>

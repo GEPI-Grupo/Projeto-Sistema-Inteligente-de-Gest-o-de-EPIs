@@ -5,9 +5,8 @@ use App\Http\Controllers\CadastrarController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return redirect('/cadastrar');
+    return redirect('/login');
 });
-Route::get('/', [CadastrarController::class, 'ShowCadastrar'])->name('home');
 
 Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login')->middleware('guest');
 Route::post('/login', [AuthController::class, 'login'])->middleware('guest');

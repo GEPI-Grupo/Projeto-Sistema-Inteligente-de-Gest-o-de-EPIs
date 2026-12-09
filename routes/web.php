@@ -1,10 +1,8 @@
 <?php
 
 use App\Http\Controllers\AuthController;
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CadastrarController;
-
-// use App\Http\Controllers\TesteController;
+use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return redirect('/login');
@@ -18,22 +16,7 @@ Route::get('/cadastrar', [CadastrarController::class, 'ShowCadastrar'])->name('c
 Route::post('/cadastrar', [CadastrarController::class, 'docadastrar'])->name('cadastrar');
 
 Route::get('/dashboard', function () {
-    return '<h1>Login efetuado com sucesso!</h1>
-            <form action="' . route('logout') . '" method="POST">
-                ' . csrf_field() . '
-                <button type="submit">Sair</button>
-            </form>';
+    return view('adm.dashboard');
 })->middleware('auth')->name('dashboard');
 
-
-
-
- Route::get('/dashboard', function () {
-     return view('adm.dashboard');
- });
-
-
-
-
-
-// ?>
+?>

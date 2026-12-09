@@ -12,7 +12,19 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('realiza', function (Blueprint $table) {
-            $table->id();
+            $table->id('id_realiza');
+
+            $table->unsignedBigInteger('idTroca');
+            $table->foreign('idTroca')
+                    ->references('id_usuario')
+                    ->on('usuario') 
+                    ->onDelete('restrict');
+
+            $table->usingedBigInteger('idFuncionario') //Criar a tabela
+            $table->foreign('idFuncionario') //nome da coluna estrangeira
+                  ->references('id_usuario') //id da chave estrangeira
+                  ->on('usuario') //nome da tabela
+                  ->onDelete('restrict'); // segurança em caso de exlusão
             $table->timestamps();
         });
     }

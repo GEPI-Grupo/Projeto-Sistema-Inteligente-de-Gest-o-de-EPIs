@@ -12,8 +12,18 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('compoe', function (Blueprint $table) {
-            $table->id();
-            $table->timestamps();
+            $table->id('id_compoe');
+
+            $table->foreign('id_entrega')
+                  ->references('id_entrega')
+                  ->on('entrega')
+                  ->onDelete('restrict');
+
+            $table->foreign('id_epi')
+                   ->references('id_epi')
+                   ->on('epi')
+                   ->onDelete('restrict');
+
         });
     }
 

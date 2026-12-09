@@ -31,7 +31,7 @@ class AuthController extends Controller
             $request->session()->regenerate();
             return redirect('/cadastrar');
        }
-}
+
 
         return back()->withErrors([
             'email' => 'E-mail ou senha incorretos.',

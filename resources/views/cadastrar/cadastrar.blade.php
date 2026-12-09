@@ -1,9 +1,3 @@
-<?php
-
-
-
-?>
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -17,11 +11,11 @@
     <section class="container">
         <div>
             <?php if (session('sucesso')): ?>
-                <p style="color: green;"><?php echo htmlspecialchars(session('sucesso')); ?></p>
+                <p><?php echo htmlspecialchars(session('sucesso')); ?></p>
             <?php endif; ?>
 
             <?php if ($errors->any()): ?>
-                <ul style="color: red;">
+                <ul>
                     <?php foreach ($errors->all() as $erro): ?>
                         <li><?php echo htmlspecialchars($erro); ?></li>
                     <?php endforeach; ?>
@@ -53,8 +47,8 @@
                 </select>
 
                 <label for="Status">Status</label>
-                <input type="radio" value="ativo">
-                <input type="radio" value="inativo">
+                <input type="radio" value="ativo" name="status" required>
+                <input type="radio" value="inativo" name="status" required>
                 <button type="submit"> Cadastrar </button>
             </form>
         </div>

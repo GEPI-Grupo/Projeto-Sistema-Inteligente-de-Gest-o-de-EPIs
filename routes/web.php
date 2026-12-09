@@ -13,7 +13,9 @@ Route::get('/', function () {
 Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login')->middleware('guest');
 Route::post('/login', [AuthController::class, 'login'])->middleware('guest');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout')->middleware('auth');
-Route::get('/cadastrar', [CadastrarController::class, 'docadastrar'])->middleware('guest');
+
+Route::get('/cadastrar', [CadastrarController::class, 'ShowCadastrar'])->name('cadastro');
+Route::post('/cadastrar', [CadastrarController::class, 'docadastrar'])->name('cadastrar');
 
 Route::get('/dashboard', function () {
     return '<h1>Login efetuado com sucesso!</h1>
@@ -31,9 +33,7 @@ Route::get('/dashboard', function () {
  });
 
 
-//  Route::get('/teste', [TesteController::class, 'index'])->name('teste');
 
-  Route::post('/logout', [AuthController::class, 'logout'])->name('logout')->middleware('auth');
 
 
 // ?>

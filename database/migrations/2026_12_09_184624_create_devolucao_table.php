@@ -20,7 +20,7 @@ return new class extends Migration
                   ->on('usuario')
                   ->onDelete('restrict');
 
-            $table->datatime('data_devolucao');
+            $table->datetime('data_devolucao');
             $table->integer('quantidade');
             $table->string('condicao', 50);
 

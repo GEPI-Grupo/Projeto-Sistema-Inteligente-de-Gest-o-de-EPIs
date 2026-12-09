@@ -24,19 +24,19 @@
 
             <form action="{{ route('cadastrar') }}" method="POST">
                 <label for="nome">Nome</label>
-                <input type="text" id="nome" name="nome" maxlength="100" value="nome" required>
+                <input type="text" id="nome" name="nome" maxlength="100" placeholder="Digite seu nome" required>
                 
                 <label for="senha">Senha</label>
-                <input type="password" id="senha" name="senha" value="senha" maxlength="150" required>
+                <input type="password" id="senha" name="senha"  maxlength="150" placeholder="Digite sua senha"  required>
                 
                 <label for="data_nascimento">Data Nascimento</label>
-                <input type="date" id="data" name="data_nascimento" value="data_nascimento" required>
+                <input type="date" id="data" name="data_nascimento"  required>
                 
                 <label for="email">E-mail</label>
-                <input type="email" id="email" name="email" value="email" maxlength="150" required>
+                <input type="email" id="email" name="email"  maxlength="150" placeholder="Digite seu e-mail" required>
                 
                 <label for="cpf">CPF</label>
-                <input type="text" id="cpf" name="cpf" value="cpf" maxlength="12" required>
+                <input type="text" id="cpf" name="cpf"  maxlength="12" placeholder="Digite seu CPF" required>
                 
                 <label for="Tipo">Tipo</label>
                 <select name="tipo" id="tipo">

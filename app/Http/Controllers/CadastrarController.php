@@ -3,7 +3,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 
-class Cadastrar extends Controller
+class CadastrarController extends Controller
 {
  function ShowCadastrar()
  {

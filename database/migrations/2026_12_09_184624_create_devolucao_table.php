@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id('id_devolucao');
 
             //chave estrangeira (FK)
+            $table->unsignedBigInteger('idUsuarios');
             $table->foreign('idUsuario')
                   ->references('id_usuario')
                   ->on('usuario')

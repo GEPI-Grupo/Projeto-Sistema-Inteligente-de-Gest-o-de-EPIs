@@ -12,7 +12,18 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('devolucao', function (Blueprint $table) {
-            $table->id();
+            $table->id('id_devolucao');
+
+            //chave estrangeira (FK)
+            $table->foreing('idUsuario')
+                  ->references('id_usuario')
+                  ->on('usuario')
+                  ->onDelete('restrict');
+
+            $table->datatime('data_devolucao');
+            $table->integer('quantidade');
+            $table->string('condicao', 50);
+
             $table->timestamps();
         });
     }

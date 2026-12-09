@@ -11,7 +11,12 @@ return new class extends Migration
      */
     public function up(): void
     {
-        //
+        Schema::create('Pedido-de-Troca', function (Blueprint $table) {
+            $table->id();
+            $table->datatime('data_solicitacao');
+            $table->string('motivo', 100); 
+            $table->timestamps();
+        });
     }
 
     /**
@@ -19,6 +24,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        //
+        Schema::dropIfExists('Pedido-de-Troca');
     }
 };

@@ -47,8 +47,8 @@
                 </select>
 
                 <label for="Status">Status</label>
-                <input type="radio" value="ativo" name="status" required>
-                <input type="radio" value="inativo" name="status" required>
+                <label> Ativo <input type="radio" value="1" name="status" required></label>
+                <label> Inativo <input type="radio" value="0" name="status" required> </label>
                 <button type="submit"> Cadastrar </button>
             </form>
         </div>

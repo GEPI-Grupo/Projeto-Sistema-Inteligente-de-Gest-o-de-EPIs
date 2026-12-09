@@ -13,6 +13,7 @@ Route::get('/', function () {
 Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login')->middleware('guest');
 Route::post('/login', [AuthController::class, 'login'])->middleware('guest');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout')->middleware('auth');
+Route::get('/cadastrar', [CadastrarController::class, 'docadastrar'])->middleware('guest');
 
 Route::get('/dashboard', function () {
     return '<h1>Login efetuado com sucesso!</h1>

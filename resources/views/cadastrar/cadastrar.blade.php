@@ -1,10 +1,3 @@
-<?php 
-// namespace Database\migrations\database\migrations\2026_12_07_190447_create_usuario_table;
-require_once __DIR__ . "/../../../database/migrations/2026_12_07_190447_create_usuario_table.php";
-
-
-
-?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,6 +6,30 @@ require_once __DIR__ . "/../../../database/migrations/2026_12_07_190447_create_u
     <title>Cadastrar</title>
 </head>
 <body>
-    
+    <section class="container">
+        <div>
+            <form action="{{ route('cadastrar') }}" method="POST">
+                <label for="nome">Nome</label>
+                <input type="text" id="nome" name="nome" maxlength="100" value="nome" required>
+                <label for="senha">Senha</label>
+                <input type="password" id="senha" name="senha" value="senha" maxlength="150" required>
+                <label for="data_nascimento">Data Nascimento</label>
+                <input type="date" id="data" name="data_nascimento" value="data_nascimento" required>
+                <label for="email">E-mail</label>
+                <input type="email" id="email" name="email" value="email" maxlength="150" required >
+                <label for="cpf">CPF</label>
+                <input type="text" id="cpf" name="cpf" value="cpf" maxlength="12" required>
+                <label for="Tipo">Tipo</label>
+              <select name="tipo" id="tipo">
+                <option value="">selecionar</option>
+                <option value="administardor"></option>
+                <option value="re"></option>
+                <option value=""></option>
+              </select>
+                <label for="Status"></label>
+                <input type="radio"  >                                                            
+            </form>
+        </div>
+    </section>
 </body>
 </html>

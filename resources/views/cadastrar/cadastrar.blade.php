@@ -55,6 +55,7 @@
                 <label for="Status">Status</label>
                 <input type="radio" value="ativo">
                 <input type="radio" value="inativo">
+                <button type="submit"> Cadastrar </button>
             </form>
         </div>
     </section>

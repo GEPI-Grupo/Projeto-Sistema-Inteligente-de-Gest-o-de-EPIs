@@ -12,7 +12,16 @@ class CadastrarController extends Controller
 
  function doCadastrar()
  {
-    
- }
+    $nome = "";
+    $data_nascimento = "";
+    $senha = "";
+    $email = "";
+    $cpf = "";
+    $tipo_usuario = "";
+    $status = True;
+
+
+    $sql = "INSERT INTO usuario (nome_usuario, data_nascimento, senha, email, cpf, tipo_usuario, status) VALUES ('$nome','$data_nascimento','$senha','$email','$cpf','$tipo_usuario','$status')"
+; }
 }
 ?>

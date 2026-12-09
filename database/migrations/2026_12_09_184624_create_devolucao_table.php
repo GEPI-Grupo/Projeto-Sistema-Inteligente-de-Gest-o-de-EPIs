@@ -16,12 +16,13 @@ return new class extends Migration
 
             //chave estrangeira (FK)
             $table->unsignedBigInteger('idUsuarios');
-            $table->foreign('idUsuario')
-                  ->references('id_usuario')
-                  ->on('usuario')
-                  ->onDelete('restrict');
+            $table->foreign('idUsuarios')
+                ->references('id_usuario')
+                ->on('usuarios')
+                ->onDelete('restrict');
 
-            $table->datetime('data_devolucao');
+
+            $table->dateTime('data_devolucao');
             $table->integer('quantidade');
             $table->string('condicao', 50);
 

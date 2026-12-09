@@ -14,11 +14,13 @@ return new class extends Migration
         Schema::create('compoe', function (Blueprint $table) {
             $table->id('id_compoe');
 
+            $table->unsignedBigInteger('id_entrega');
             $table->foreign('id_entrega')
                   ->references('id_entrega')
                   ->on('entrega')
                   ->onDelete('restrict');
 
+            $table->unsignedBigInteger('id_epi');
             $table->foreign('id_epi')
                    ->references('id_epi')
                    ->on('epi')

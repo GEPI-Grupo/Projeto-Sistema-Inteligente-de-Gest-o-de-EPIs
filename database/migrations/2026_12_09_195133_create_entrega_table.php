@@ -13,6 +13,11 @@ return new class extends Migration
     {
         Schema::create('entrega', function (Blueprint $table) {
             $table->id();
+            $table->unsignedBigInteger('idFuncionario');
+            $table->foreign('id_entrega')
+                  ->references('id_entrega')
+                  ->on('entrega')
+                  ->onDelete('restrict');
             $table->timestamps();
         });
     }

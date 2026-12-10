@@ -12,6 +12,8 @@ Class AdmhomeController extends Controller
     {
         return view('adm.admhome');
     }
+
+    
 }
 
 ?>

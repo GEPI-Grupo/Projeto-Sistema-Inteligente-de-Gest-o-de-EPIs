@@ -12,7 +12,22 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('item_entrega', function (Blueprint $table) {
-            $table->id();
+            $table->id('id_item');
+
+            $table->unsignedBigInteger('idEntrega');
+            $table->foreign('idEntrega')
+                ->references('id_entrega')
+                ->on('entrega')
+                ->onDelete('restrict');
+
+            $table->unsignedBigInteger('idDevolucao');
+            $table->foreign('idDevolucao')
+                ->references('id_devolucao')
+                ->on('devolucao')
+                ->onDelete('restrict');
+
+            $table->integer('quantidade');
+            $table->string('observacao', 150);
             $table->timestamps();
         });
     }

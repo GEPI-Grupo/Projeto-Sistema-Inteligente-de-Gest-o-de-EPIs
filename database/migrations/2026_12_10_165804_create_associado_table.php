@@ -12,7 +12,21 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('associado', function (Blueprint $table) {
-            $table->id();
+            $table->id('id_associado');
+
+            // CHAVES ESTRANGEIRAS (2)
+            $table->unsignedBigInteger('idUsuario');
+            $table->foreign('idUsuario')
+                ->references('id_usuario')
+                ->on('usuario')
+                ->onDelete('restrict');
+
+            $table->unsignedBigInteger('idEpi');
+            $table->foreign('idEpi')
+                ->references('id_epi')
+                ->on('epi')
+                ->onDelete('restrict');
+
             $table->timestamps();
         });
     }

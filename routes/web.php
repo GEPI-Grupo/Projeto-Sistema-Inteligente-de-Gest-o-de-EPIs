@@ -15,8 +15,8 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout')->middl
 Route::get('/cadastrar', [CadastrarController::class, 'ShowCadastrar'])->name('cadastro');
 Route::post('/cadastrar', [CadastrarController::class, 'docadastrar'])->name('cadastrar');
 
-Route::get('/dashboard', function () {
-    return view('adm.dashboard');
-})->middleware('auth')->name('dashboard');
+Route::get('/admhome', function () {
+    return view('adm.admhome');
+})->middleware('auth')->name('admhome');
 
 ?>

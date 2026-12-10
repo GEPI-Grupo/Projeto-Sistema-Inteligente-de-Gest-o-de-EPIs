@@ -11,11 +11,14 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('alerta', function (Blueprint $table) {
-            $table->id('id_alerta');
-            $table->string('tipo_alerta', 50);
-            $table->string('descricao_alerta' ,500);
-            $table->datetime('data_emissao');
+        Schema::create('epi', function (Blueprint $table) {
+            $table->id('id_epi');
+
+            //colunas tabela
+            $table->string('nome', 100);
+            $table->string('descricao', 300);
+            $table->string('vida_util', 100);
+            $table->datetime('data_fabricacao');
             $table->timestamps();
         });
     }
@@ -25,6 +28,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('alerta');
+        Schema::dropIfExists('epi');
     }
 };

@@ -28,21 +28,25 @@
                 <label for="nome">Nome</label>
                 <input type="text" id="nome" name="nome" maxlength="100" placeholder="Digite seu nome"
                     required>
+<br>
 
                 <label for="senha">Senha</label>
                 <input type="password" id="senha" name="senha" maxlength="150" placeholder="Digite sua senha"
                     required>
+<br>
 
                 <label for="data_nascimento">Data Nascimento</label>
                 <input type="date" id="data" name="data_nascimento" required>
+<br>
 
                 <label for="email">E-mail</label>
                 <input type="email" id="email" name="email" maxlength="150" placeholder="Digite seu e-mail"
                     required>
-
+<br>
                 <label for="cpf">CPF</label>
                 <input type="text" id="cpf" name="cpf" maxlength="12" placeholder="Digite seu CPF"
                     required>
+                    <br>
 
                 <label for="Tipo">Tipo</label>
                 <select name="tipo" id="tipo">
@@ -51,6 +55,7 @@
                     <option value="rge">Gestor</option>
                     <option value="funcionario">Funcionario</option>
                 </select>
+                <br>
 
                 <label for="Status">Status</label>
                 <label> Ativo <input type="radio" value="1" name="status" required></label>
@@ -59,6 +64,9 @@
             </form>
         </div>
     </section>
+    <br>
+    <br>
+    <br>
     <section class="historico">
         <div>
             <?php if (session('sucesso')) { ?>
@@ -67,6 +75,7 @@
             <?php if ($usuarios->count() > 0) { ?>
             <table border="2">
                 <thead>
+                    <h1>Historico</h1>
                     <tr>
                         <th>Nome</th>
                         <th>Data Nascimento</th>

@@ -10,6 +10,7 @@ class AuthController extends Controller
     public function showLoginForm()
     {
         return view('auth.Login');
+        
     }
 
     public function login(Request $request)

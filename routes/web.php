@@ -2,18 +2,28 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CadastrarController;
+use App\Http\Controllers\UsuarioController;
 use Illuminate\Support\Facades\Route;
+
 
 Route::get('/', function () {
     return redirect('/login');
 });
-
+//rota para o login adm
 Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login')->middleware('guest');
 Route::post('/login', [AuthController::class, 'login'])->middleware('guest');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout')->middleware('auth');
 
+// rota para cadastro
 Route::get('/cadastrar', [CadastrarController::class, 'ShowCadastrar'])->name('cadastro');
 Route::post('/cadastrar', [CadastrarController::class, 'docadastrar'])->name('cadastrar');
+
+//rota gerenciar usuarios
+Route::get('/usuarios', [UsuarioController::class, 'index'])->name('usuarios.index')->middleware('auth');
+Route::post('/usuarios', [UsuarioController::class, 'store'])->name('usuarios.store')->middleware('auth');
+
+
+
 
 Route::get('/admhome', function () {
     return view('adm.admhome');

@@ -12,7 +12,7 @@ class UsuarioController extends Controller
     public function index(){
         $usuario = Usuario::orderByDesc('id_usuario')->get();
 
-        return view('usuario.index', compact('usuario'));
+        return view('usuarios.index', compact('usuarios'));
     }
 
     public function store(Request $request){
@@ -36,7 +36,7 @@ class UsuarioController extends Controller
 
         Usuario::create($dados);
 
-        return redirect()->route('usuario.index')->with('sucesso', 'Usuário cadastrado com sucesso!');
+        return redirect()->route('usuarios.index')->with('sucesso', 'Usuário cadastrado com sucesso!');
 
     }
 }

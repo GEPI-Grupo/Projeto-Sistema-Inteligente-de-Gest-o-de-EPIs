@@ -23,14 +23,14 @@ class AuthController extends Controller
             'password.required' => 'Digite sua senha.',
         ]);
 
-        // if (Auth::attempt($credentials)) {
-        //     $request->session()->regenerate();
-        //     return redirect()->intended('/dashboard');
-        // }
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
-            return redirect('/cadastrar');
-       }
+            return redirect()->intended('/admhome');
+        }
+        // if (Auth::attempt($credentials)) {
+        //     $request->session()->regenerate();
+        //     return redirect('/cadastrar');
+        // }
 
 
         return back()->withErrors([

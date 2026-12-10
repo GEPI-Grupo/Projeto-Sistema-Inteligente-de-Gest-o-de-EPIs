@@ -13,6 +13,8 @@ return new class extends Migration
     {
         Schema::create('estoque', function (Blueprint $table) {
             $table->id('id_estoque');
+
+            
             $table->unsignedBigInteger('idEpi');
             $table->foreign('idEpi')
                 ->references('id_epi')

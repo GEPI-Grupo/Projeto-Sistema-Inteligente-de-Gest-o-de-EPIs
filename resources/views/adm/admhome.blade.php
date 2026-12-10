@@ -21,9 +21,9 @@
 
     <main class="container">
         <h2 class="section-titulo">Resumo geral</h2>
-        <section class="summario-grid">
-            <div class="summario-verde">
-                <span class="summario-icon">&#128737;</span>
+        <section class="Card">
+            <div class="cards">
+                <span class="icon">&#128737;</span>
                 <span class="summario-value">???</span>
                 <span class="summario-label">EPIs em estoque</span>
             </div>

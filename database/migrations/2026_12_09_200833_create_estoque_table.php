@@ -15,6 +15,11 @@ return new class extends Migration
             $table->id('id_estoque');
 
             
+            $table->unsignedBigInteger('idEpi');
+            $table->foreign('idEpi')
+                ->references('id_epi')
+                ->on('epi')
+                ->onDelete('restrict');
             $table->integer('quantidade_disponivel');
             $table->integer('quantidade_minima');
             $table->string('localizacao', 100);

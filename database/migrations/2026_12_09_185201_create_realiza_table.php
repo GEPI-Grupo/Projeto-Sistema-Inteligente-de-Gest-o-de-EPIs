@@ -16,15 +16,15 @@ return new class extends Migration
 
             $table->unsignedBigInteger('idTroca');
             $table->foreign('idTroca')
-                    ->references('id_usuario')
-                    ->on('usuario') 
-                    ->onDelete('restrict');
+                ->references('id_usuario')
+                ->on('usuario')
+                ->onDelete('restrict');
 
-            $table->usingedBigInteger('idFuncionario') //Criar a tabela
-            $table->foreign('idFuncionario') //nome da coluna estrangeira
-                  ->references('id_usuario') //id da chave estrangeira
-                  ->on('usuario') //nome da tabela
-                  ->onDelete('restrict'); // segurança em caso de exlusão
+            $table->unsignedBigInteger('idFuncionario'); // Cria a coluna
+            $table->foreign('idFuncionario') // Nome da coluna estrangeira
+                ->references('id_usuario') // ID da chave estrangeira
+                ->on('usuario') // Nome da tabela
+                ->onDelete('restrict'); // Segurança em caso de exclusão
             $table->timestamps();
         });
     }

@@ -10,8 +10,11 @@ Class AdmhomeController extends Controller
 {
     function ShowAdmhome()
     {
-        return view('adm.admhome');
+        $usuarios = Usuario::all();
+        $epis = 
+        return view('adm.admhome', compact('usuarios'));
     }
+
 
     
 }

@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('fornecedor', function (Blueprint $table) {
-            $table->id();
+            $table->id('id_fornecedor');
             $table->string('nome_fornecedor', 100);
             $table->string('cnpj', 14)->unique(); //apenas 14 digitos ex(12345678910111)
             $table->string('telefone', 15);

@@ -12,8 +12,8 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('Pedido-de-Troca', function (Blueprint $table) {
-            $table->id();
-            $table->datatime('data_solicitacao');
+            $table->id('id_pedido_troca');
+            $table->datetime('data_solicitacao');
             $table->string('motivo', 100); 
             $table->timestamps();
         });

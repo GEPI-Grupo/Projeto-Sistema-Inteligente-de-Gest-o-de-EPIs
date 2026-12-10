@@ -23,10 +23,15 @@ class AuthController extends Controller
             'password.required' => 'Digite sua senha.',
         ]);
 
+        // if (Auth::attempt($credentials)) {
+        //     $request->session()->regenerate();
+        //     return redirect()->intended('/dashboard');
+        // }
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
-            return redirect()->intended('/dashboard');
-        }
+            return redirect('/cadastrar');
+       }
+
 
         return back()->withErrors([
             'email' => 'E-mail ou senha incorretos.',
@@ -39,7 +44,7 @@ class AuthController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect('/login');
+        return redirect('/Login');
     }
 }
 

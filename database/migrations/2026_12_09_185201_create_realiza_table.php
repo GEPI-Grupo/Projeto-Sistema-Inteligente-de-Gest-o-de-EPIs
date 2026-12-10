@@ -1,0 +1,39 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('realiza', function (Blueprint $table) {
+            $table->id('id_realiza');
+
+            $table->unsignedBigInteger('idTroca');
+            $table->foreign('idTroca')
+                ->references('id_usuario')
+                ->on('usuario')
+                ->onDelete('restrict');
+
+            $table->unsignedBigInteger('idFuncionario'); // Cria a coluna
+            $table->foreign('idFuncionario') // Nome da coluna estrangeira
+                ->references('id_usuario') // ID da chave estrangeira
+                ->on('usuario') // Nome da tabela
+                ->onDelete('restrict'); // Segurança em caso de exclusão
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('realiza');
+    }
+};

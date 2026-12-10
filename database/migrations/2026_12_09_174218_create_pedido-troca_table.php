@@ -13,6 +13,13 @@ return new class extends Migration
     {
         Schema::create('Pedido-de-Troca', function (Blueprint $table) {
             $table->id('id_pedido_troca');
+
+            $table->unsignedBigInteger('idEpi');
+            $table->foreign('idEpi')
+                ->references('id_epi')
+                ->on('epi')
+                ->onDelete('restrict');
+                
             $table->datetime('data_solicitacao');
             $table->string('motivo', 100); 
             $table->timestamps();

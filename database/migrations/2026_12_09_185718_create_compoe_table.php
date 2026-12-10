@@ -15,8 +15,8 @@ return new class extends Migration
             $table->id('id_compoe');
 
             // CHAVES ESTRANGEIRAS (2)
-            $table->unsignedBigInteger('id_entrega');
-            $table->foreign('id_entrega')
+            $table->unsignedBigInteger('idEntrega');
+            $table->foreign('idEntrega')
                   ->references('id_entrega')
                   ->on('entrega')
                   ->onDelete('restrict');

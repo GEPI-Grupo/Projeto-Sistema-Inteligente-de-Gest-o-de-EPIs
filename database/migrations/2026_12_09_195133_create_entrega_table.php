@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('entrega', function (Blueprint $table) {
-            $table->id();
+            $table->id('id_entrega');
             $table->unsignedBigInteger('idFuncionario');
             $table->foreign('id_entrega')
                   ->references('id_entrega')

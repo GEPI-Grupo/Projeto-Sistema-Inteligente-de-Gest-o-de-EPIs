@@ -63,7 +63,7 @@
             <?php } ?>
 
             <?php if ($usuarios->count() > 0) { ?>
-            <table>
+            <table border="2">
                 <thead>
                     <tr>
                         <th>Nome</th>

@@ -67,10 +67,10 @@
                 <thead>
                     <tr>
                         <th>Nome</th>
-                        <th>Nascimento</th>
+                        <th>Data Nascimento</th>
                         <th>E-mail</th>
                         <th>CPF</th>
-                        <th>Tipo</th>
+                        <th>Tipo Usuario</th>
                         <th>Status</th>
                     </tr>
                 </thead>

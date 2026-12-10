@@ -9,5 +9,13 @@ use Illuminate\Database\Eloquent\Model;
 
 class Cargo extends Model;
 {
-    protected $fillable = ['nome', 'slug', 'permissao', 'cor'];
+    use HasFactory;
+
+    protected $fillable = [
+        'nome',
+        'slug',
+        'permissao',
+         'cor',
+         ];
 }
+

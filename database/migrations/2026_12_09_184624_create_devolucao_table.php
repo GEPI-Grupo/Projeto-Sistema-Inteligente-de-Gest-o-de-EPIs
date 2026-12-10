@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('devolucao', function (Blueprint $table) {
             $table->id('id_devolucao');
 
-            //chave estrangeira (FK)
+            //chave estrangeira (1)
             $table->unsignedBigInteger('idUsuario');
             $table->foreign('idUsuario')
                 ->references('id_usuario')

@@ -14,14 +14,15 @@ return new class extends Migration
         Schema::create('realiza', function (Blueprint $table) {
             $table->id('id_realiza');
 
+            // CHAVES ESTRANGEIRAS (2)
             $table->unsignedBigInteger('idTroca');
             $table->foreign('idTroca')
                 ->references('id_usuario')
                 ->on('usuario')
                 ->onDelete('restrict');
 
-            $table->unsignedBigInteger('idFuncionario'); // Cria a coluna
-            $table->foreign('idFuncionario') // Nome da coluna estrangeira
+            $table->unsignedBigInteger('idUsuario'); // Cria a coluna
+            $table->foreign('idUsuario') // Nome da coluna estrangeira
                 ->references('id_usuario') // ID da chave estrangeira
                 ->on('usuario') // Nome da tabela
                 ->onDelete('restrict'); // Segurança em caso de exclusão

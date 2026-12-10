@@ -2,9 +2,43 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Usuario;
+use HashContext;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
 
 class UsuarioController extends Controller
 {
-    //
+    public function index(){
+        $usuario = Usuario::orderByDesc('id_usuario')->get();
+
+        return view('usuario.index', compact('usuario'));
+    }
+
+    public function store(Request $request){
+        $dados = $request->validate([
+            'nome' => ['required', 'string', 'max:100'],
+            'data_nascimento' => ['required', 'date'],
+            'email' => ['required', 'email', 'unique:usuario,email'],
+            'cpf' => ['required', 'string', 'size:11', 'unique:usuario,cpf'],
+            'senha' => ['required', 'min:6'],
+            'tipo_usuario' => ['required', 'in:adm,funcionario,rge'],
+            'status' => ['required', 'boolean'],
+        ], [
+            'email.unique' => 'Este e-mail já está cadastrado.',
+            'cpf.unique' => 'Este CPF já está cadastrado.',
+            'cpf.size' => 'O CPF deve conter exatamente 11 numeros (sem pontos ou traços).',
+            'senha.min' => 'A senha deve ter no mínimo 6 caracteres.',
+        ]);
+
+        //vai deixar a senha criptografada no banco!!!!
+        $dados['senha'] = Hash::make($dados['senha']);
+
+        Usuario::create($dados);
+
+        return redirect()->route('usuario.index')->with('sucesso', 'Usuário cadastrado com sucesso!');
+
+    }
 }
+
+?>

@@ -14,12 +14,13 @@ return new class extends Migration
         Schema::create('item_entrega', function (Blueprint $table) {
             $table->id('id_item');
 
+            //Chave Estrangeira (1)
             $table->unsignedBigInteger('idEntrega');
             $table->foreign('idEntrega')
                 ->references('id_entrega')
                 ->on('entrega')
                 ->onDelete('restrict');
-
+            //Chave estrangeira (2)
             $table->unsignedBigInteger('idDevolucao');
             $table->foreign('idDevolucao')
                 ->references('id_devolucao')

@@ -15,10 +15,10 @@ return new class extends Migration
             $table->id('id_realiza');
 
             // CHAVES ESTRANGEIRAS (2)
-            $table->unsignedBigInteger('idTroca');
-            $table->foreign('idTroca')
-                ->references('id_usuario')
-                ->on('usuario')
+            $table->unsignedBigInteger('idPedidoTroca');
+            $table->foreign('idPedidoTroca')
+                ->references('id_pedido_troca')
+                ->on('Pedido-de-Troca')
                 ->onDelete('restrict');
 
             $table->unsignedBigInteger('idUsuario'); // Cria a coluna

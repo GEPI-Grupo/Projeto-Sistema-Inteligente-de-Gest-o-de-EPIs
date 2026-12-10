@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ asset('css/cadastrar.css') }}">
     <title>Cadastrar</title>
 </head>
 
@@ -23,6 +24,7 @@
             <?php endif; ?>
 
             <form action="{{ route('cadastrar') }}" method="POST">
+                @csrf
                 <label for="nome">Nome</label>
                 <input type="text" id="nome" name="nome" maxlength="100" placeholder="Digite seu nome"
                     required>

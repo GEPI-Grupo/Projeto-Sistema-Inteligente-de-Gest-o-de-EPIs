@@ -38,7 +38,7 @@ return new class extends Migration
             $table->string('descricao', 300);
             $table->string('vida_util', 100);
             $table->datetime('data_fabricacao');
-            $table->$table->timestamps();
+            $table->timestamps();
         });
     }
 

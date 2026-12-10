@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('alerta', function (Blueprint $table) {
             $table->id('id_alerta');
             $table->string('tipo_alerta', 50);
-            $table->string('descricao_alerta' 500);
+            $table->string('descricao_alerta' ,500);
             $table->datetime('data_emissao');
             $table->timestamps();
         });

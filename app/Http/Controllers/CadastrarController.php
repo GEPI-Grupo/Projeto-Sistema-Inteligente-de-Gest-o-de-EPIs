@@ -11,7 +11,8 @@ class CadastrarController extends Controller
 {
  function ShowCadastrar()
  {
-    return view('cadastrar.cadastrar');
+    $usuarios = Usuario::all();
+    return view('cadastrar.cadastrar', compact('usuarios'));
  } 
 
  public function docadastrar(Request $request)

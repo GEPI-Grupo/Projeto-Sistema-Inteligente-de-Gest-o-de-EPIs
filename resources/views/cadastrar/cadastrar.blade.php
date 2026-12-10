@@ -11,33 +11,37 @@
     <section class="container">
         <div>
             <?php if (session('sucesso')): ?>
-                <p><?php echo htmlspecialchars(session('sucesso')); ?></p>
+            <p><?php echo htmlspecialchars(session('sucesso')); ?></p>
             <?php endif; ?>
 
             <?php if ($errors->any()): ?>
-                <ul>
-                    <?php foreach ($errors->all() as $erro): ?>
-                        <li><?php echo htmlspecialchars($erro); ?></li>
-                    <?php endforeach; ?>
-                </ul>
+            <ul>
+                <?php foreach ($errors->all() as $erro): ?>
+                <li><?php echo htmlspecialchars($erro); ?></li>
+                <?php endforeach; ?>
+            </ul>
             <?php endif; ?>
 
             <form action="{{ route('cadastrar') }}" method="POST">
                 <label for="nome">Nome</label>
-                <input type="text" id="nome" name="nome" maxlength="100" placeholder="Digite seu nome" required>
-                
+                <input type="text" id="nome" name="nome" maxlength="100" placeholder="Digite seu nome"
+                    required>
+
                 <label for="senha">Senha</label>
-                <input type="password" id="senha" name="senha"  maxlength="150" placeholder="Digite sua senha"  required>
-                
+                <input type="password" id="senha" name="senha" maxlength="150" placeholder="Digite sua senha"
+                    required>
+
                 <label for="data_nascimento">Data Nascimento</label>
-                <input type="date" id="data" name="data_nascimento"  required>
-                
+                <input type="date" id="data" name="data_nascimento" required>
+
                 <label for="email">E-mail</label>
-                <input type="email" id="email" name="email"  maxlength="150" placeholder="Digite seu e-mail" required>
-                
+                <input type="email" id="email" name="email" maxlength="150" placeholder="Digite seu e-mail"
+                    required>
+
                 <label for="cpf">CPF</label>
-                <input type="text" id="cpf" name="cpf"  maxlength="12" placeholder="Digite seu CPF" required>
-                
+                <input type="text" id="cpf" name="cpf" maxlength="12" placeholder="Digite seu CPF"
+                    required>
+
                 <label for="Tipo">Tipo</label>
                 <select name="tipo" id="tipo">
                     <option value="">selecionar</option>
@@ -51,6 +55,47 @@
                 <label> Inativo <input type="radio" value="0" name="status" required> </label>
                 <button type="submit"> Cadastrar </button>
             </form>
+        </div>
+    </section>
+    <section class="historico">
+        <div>
+            <?php if (session('sucesso')) { ?>
+            <?php } ?>
+
+            <?php if ($usuarios->count() > 0) { ?>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nome</th>
+                        <th>Nascimento</th>
+                        <th>E-mail</th>
+                        <th>CPF</th>
+                        <th>Tipo</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php foreach ($usuarios as $usuario) { ?>
+                    <tr>
+                        <td><?= $usuario->nome_usuario ?></td>
+                        <td><?= $usuario->data_nascimento ?></td>
+                        <td><?= $usuario->email ?></td>
+                        <td><?= $usuario->cpf ?></td>
+                        <td><?= $usuario->tipo_usuario ?></td>
+                        <td>
+                            <?php if ($usuario->status == 1) { ?>
+                            Ativo
+                            <?php } else { ?>
+                            Inativo
+                            <?php } ?>
+                        </td>
+                    </tr>
+                    <?php } ?>
+                </tbody>
+            </table>
+            <?php } else { ?>
+            <p>Nenhum usuário cadastrado.</p>
+            <?php } ?>
         </div>
     </section>
 </body>

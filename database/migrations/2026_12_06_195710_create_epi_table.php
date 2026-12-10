@@ -14,13 +14,6 @@ return new class extends Migration
         Schema::create('epi', function (Blueprint $table) {
             $table->id('id_epi');
 
-            // CHAVES ESTRANGEIRAS (3)
-            $table->unsignedBigInteger('idEstoque');
-            $table->foreign('idEstoque')
-                ->references('id_estoque')
-                ->on('estoque')
-                ->onDelete('restrict');
-
             $table->unsignedBigInteger('idAlerta');
             $table->foreign('idAlerta')
                 ->references('id_alerta')

@@ -12,7 +12,21 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('consulta', function (Blueprint $table) {
-            $table->id();
+            $table->id('id_consulta');
+
+            // chave estrangeira USUARIO;
+            $table->unsignedBigInteger('idUsuario');
+            $table->foreign('idUsuario')
+                ->references('id_usuario')
+                ->on('usuario')
+                ->onDelete('restrict');
+
+                // chave estrangeira ALERTA;
+            $table->unsignedBigInteger('idAlerta');
+            $table->foreign('idAlerta')
+                ->references('id_alerta')
+                ->on('alerta')
+                ->onDelete('restrict');
             $table->timestamps();
         });
     }
@@ -25,6 +39,3 @@ return new class extends Migration
         Schema::dropIfExists('consulta');
     }
 };
-
-
-?>

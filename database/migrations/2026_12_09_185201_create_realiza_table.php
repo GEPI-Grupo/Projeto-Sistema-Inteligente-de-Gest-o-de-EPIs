@@ -18,7 +18,7 @@ return new class extends Migration
             $table->unsignedBigInteger('idPedidoTroca');
             $table->foreign('idPedidoTroca')
                 ->references('id_pedido_troca')
-                ->on('Pedido-de-Troca')
+                ->on('pedido_troca')
                 ->onDelete('restrict');
 
             $table->unsignedBigInteger('idUsuario'); // Cria a coluna

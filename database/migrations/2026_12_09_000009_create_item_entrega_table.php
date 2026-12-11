@@ -11,26 +11,34 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('Pedido-de-Troca', function (Blueprint $table) {
-            $table->id('id_pedido_troca');
+        Schema::create('item_entrega', function (Blueprint $table) {
+            $table->id('id_item');
 
+            //Chave Estrangeira (1)
+            $table->unsignedBigInteger('idEntrega');
+            $table->foreign('idEntrega')
+                ->references('id_entrega')
+                ->on('entrega')
+                ->onDelete('restrict');
+            //Chave estrangeira (2)
             $table->unsignedBigInteger('idEpi');
             $table->foreign('idEpi')
                 ->references('id_epi')
                 ->on('epi')
                 ->onDelete('restrict');
-                
-            $table->datetime('data_solicitacao');
-            $table->string('motivo', 100); 
+
+            $table->integer('quantidade');
+            $table->string('observacao', 150);
             $table->timestamps();
         });
     }
+    
 
     /**
      * Reverse the migrations.
      */
     public function down(): void
     {
-        Schema::dropIfExists('Pedido-de-Troca');
+        Schema::dropIfExists('item_entrega');
     }
 };

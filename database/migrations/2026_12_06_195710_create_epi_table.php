@@ -13,12 +13,11 @@ return new class extends Migration
     {
         Schema::create('epi', function (Blueprint $table) {
             $table->id('id_epi');
-
             //colunas tabela
             $table->string('nome', 100);
             $table->string('descricao', 300);
             $table->string('vida_util', 100);
-            $table->datetime('data_fabricacao');
+            $table->dateTime('data_fabricacao');
             $table->timestamps();
         });
     }

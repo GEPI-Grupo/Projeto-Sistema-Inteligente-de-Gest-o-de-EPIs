@@ -20,12 +20,21 @@ return new class extends Migration
                 ->references('id_epi')
                 ->on('epi')
                 ->onDelete('restrict');
+   
+            $table->unsignedBigInteger('idFornecedor')->nullable();
+            $table->foreign('idFornecedor')
+                ->references('id_fornecedor')
+                ->on('fornecedor')
+                ->onDelete('restrict');
+
             $table->integer('quantidade_disponivel');
             $table->integer('quantidade_minima');
             $table->string('localizacao', 100);
             $table->timestamps();
         });
     }
+
+ 
 
     /**
      * Reverse the migrations.

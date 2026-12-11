@@ -21,6 +21,10 @@ return new class extends Migration
                   ->on('usuario')
                   ->onDelete('restrict');
             $table->timestamps();
+
+            $table->dateTime('data_entrega');
+            $table->boolean('confirmacao')->default(false);
+            $table->timestamps();
         });
     }
 

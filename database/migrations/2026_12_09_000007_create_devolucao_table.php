@@ -21,11 +21,10 @@ return new class extends Migration
                 ->on('usuario')
                 ->onDelete('restrict');
 
-
             $table->dateTime('data_devolucao');
             $table->integer('quantidade');
             $table->string('condicao', 50);
-
+            $table->string('observacao', 150)->nullable();
             $table->timestamps();
         });
     }

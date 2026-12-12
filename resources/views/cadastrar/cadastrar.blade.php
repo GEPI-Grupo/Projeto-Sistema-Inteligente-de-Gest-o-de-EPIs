@@ -70,7 +70,55 @@
             </form>
         </div>
 
+        <div class="cadastrarepi">
 
+            <form action="{{ route('cadastrar-epi') }}" method="POST">
+                @csrf
+                <label for="nome_epi">Nome do EPI</label>
+                <input type="text" id="nome_epi" name="nome_epi" maxlength="100" placeholder="Digite o nome do EPI"
+                    required>
+                <br>
+                <br>
+
+                <label for="descricao">Descrição</label>
+                <input type="text" id="descricao" name="descricao" maxlength="300" placeholder="Digite a descrição"
+                    required>
+                <br>
+                <br>
+
+                <label for="vida_util">Vida Útil</label>
+                <input type="text" id="vida_util" name="vida_util" maxlength="100" placeholder="Ex: 12 meses"
+                    required>
+                <br>
+                <br>
+
+                <label for="data_fabricacao">Data de Fabricação</label>
+                <input type="date" id="data_fabricacao" name="data_fabricacao" required>
+                <br>
+                <br>
+
+                <label for="quantidade_disponivel">Quantidade Disponível</label>
+                <input type="number" id="quantidade_disponivel" name="quantidade_disponivel" min="0"
+                    placeholder="Quantidade inicial" required>
+                <br>
+                <br>
+
+                <label for="quantidade_minima">Quantidade Mínima</label>
+                <input type="number" id="quantidade_minima" name="quantidade_minima" min="0"
+                    placeholder="Quantidade mínima">
+                <br>
+                <br>
+
+                <label for="localizacao">Localização</label>
+                <input type="text" id="localizacao" name="localizacao" maxlength="100"
+                    placeholder="Ex: Almoxarifado">
+                <br>
+                <br>
+
+                <button type="submit"> Cadastrar EPI </button>
+            </form>
+
+        </div>
     </section>
 
     <br>
@@ -118,8 +166,38 @@
 
         <br>
         <br>
+        
+        <div>
 
+            <?php if ($epis->count() > 0) { ?>
+            <table border="2">
+                <thead>
+                    <h1>Historico de EPIs</h1>
+                    <tr>
+                        <th>Nome</th>
+                        <th>Descrição</th>
+                        <th>Vida Útil</th>
+                        <th>Data de Fabricação</th>
+                        <th>Quantidade Disponível</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php foreach ($epis as $epi) { ?>
+                    <tr>
+                        <td><?= $epi->nome ?></td>
+                        <td><?= $epi->descricao ?></td>
+                        <td><?= $epi->vida_util ?></td>
+                        <td><?= $epi->data_fabricacao ?></td>
+                        <td><?= $epi->estoques->sum('quantidade_disponivel') ?></td>
+                    </tr>
+                    <?php } ?>
+                </tbody>
+            </table>
+            <?php } else { ?>
+            <p>Nenhum EPI cadastrado.</p>
+            <?php } ?>
 
+        </div>
 
     </section>
 </body>

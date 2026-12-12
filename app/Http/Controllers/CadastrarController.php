@@ -22,7 +22,7 @@ class CadastrarController extends Controller
         
         return view('cadastrar.cadastrar', compact('usuarios', 'epis', 'estoques'));
     }
-    }
+    
 
     public function docadastrar(Request $request)
     {

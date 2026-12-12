@@ -17,8 +17,11 @@ class CadastrarController extends Controller
         $usuarios = Usuario::all();
         $epis = Epi::with('estoques')->get();
         $estoques = Estoque::all();
-        $fornecedores = Fornecedor::all();
-        return view('cadastrar.cadastrar', compact('usuarios', 'epis', 'estoques', 'fornecedores'));
+        // $fornecedores = Fornecedor::all();
+        // return view('cadastrar.cadastrar', compact('usuarios', 'epis', 'estoques', 'fornecedores'));
+        
+        return view('cadastrar.cadastrar', compact('usuarios', 'epis', 'estoques'));
+    }
     }
 
     public function docadastrar(Request $request)

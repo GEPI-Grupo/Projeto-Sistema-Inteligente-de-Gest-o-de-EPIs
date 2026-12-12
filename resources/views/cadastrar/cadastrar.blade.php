@@ -23,35 +23,35 @@
             </ul>
             <?php endif; ?>
 
-            <form action="{{ route('cadastrar') }}" method="POST">
+            <form action="{{ route('cadastrar-usuario') }}" method="POST">
                 @csrf
                 <label for="nome">Nome</label>
                 <input type="text" id="nome" name="nome" maxlength="100" placeholder="Digite seu nome"
                     required>
-<br>
-<br>
+                <br>
+                <br>
 
                 <label for="senha">Senha</label>
                 <input type="password" id="senha" name="senha" maxlength="150" placeholder="Digite sua senha"
                     required>
-<br>
-<br>
+                <br>
+                <br>
 
                 <label for="data_nascimento">Data Nascimento</label>
                 <input type="date" id="data" name="data_nascimento" required>
-<br>
-<br>
+                <br>
+                <br>
 
                 <label for="email">E-mail</label>
                 <input type="email" id="email" name="email" maxlength="150" placeholder="Digite seu e-mail"
                     required>
-<br>
-<br>
+                <br>
+                <br>
                 <label for="cpf">CPF</label>
                 <input type="text" id="cpf" name="cpf" maxlength="12" placeholder="Digite seu CPF"
                     required>
-                    <br>
-                    <br>
+                <br>
+                <br>
 
                 <label for="Tipo">Tipo</label>
                 <select name="tipo" id="tipo">
@@ -69,6 +69,8 @@
                 <button type="submit"> Cadastrar </button>
             </form>
         </div>
+
+
     </section>
 
     <br>
@@ -113,6 +115,12 @@
             <p>Nenhum usuário cadastrado.</p>
             <?php } ?>
         </div>
+
+        <br>
+        <br>
+
+
+
     </section>
 </body>
 

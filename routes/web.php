@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CadastrarController;
 use App\Http\Controllers\UsuarioController;
+use App\Http\Controllers\GerenciarusuarioController;
 use Illuminate\Support\Facades\Route;
 
 
@@ -14,9 +15,10 @@ Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login')->m
 Route::post('/login', [AuthController::class, 'login'])->middleware('guest');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout')->middleware('auth');
 
-// rota para cadastro
+// rota para cadastrar.php
 Route::get('/cadastrar', [CadastrarController::class, 'ShowCadastrar'])->name('cadastro');
-Route::post('/cadastrar', [CadastrarController::class, 'docadastrar'])->name('cadastrar');
+Route::post('/cadastrar/usuario', [CadastrarController::class, 'docadastrar'])->name('cadastrar-usuario');
+Route::post('/cadastrar/epi', [CadastrarController::class, 'cadastrarEpi'])->name('cadastrar-epi');
 
 //rota gerenciar usuarios
 Route::get('/usuarios', [UsuarioController::class, 'index'])->name('usuarios.index')->middleware('auth');

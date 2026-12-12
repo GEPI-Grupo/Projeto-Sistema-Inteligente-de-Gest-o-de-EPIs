@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Hash;
 class UsuarioController extends Controller
 {
     public function index(){
-        $usuario = Usuario::orderByDesc('id_usuario')->get();
+        $usuarios = Usuario::orderByDesc('id_usuario')->get();
 
         return view('usuarios.index', compact('usuarios'));
     }

@@ -32,7 +32,7 @@ class UsuarioController extends Controller
         // ]);
 
         $usuarios = Usuario::orderByDesc('id_usuario')->get();
-        return view('reg.gerenciarfun', compact('usuarios'));
+        return view('rge.gerenciarfun', compact('usuarios'));
     }
 
     public function store(Request $request)

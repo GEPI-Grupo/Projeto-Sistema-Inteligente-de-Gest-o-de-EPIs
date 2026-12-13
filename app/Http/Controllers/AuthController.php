@@ -28,15 +28,15 @@ class AuthController extends Controller
         //     return redirect()->intended('/admhome');
         // }
 
-        // if (Auth::attempt($credentials)) {
-        //     $request->session()->regenerate();
-        //     return redirect('/cadastrar');
-        // }
-
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
-            return redirect('/rgehome');
+            return redirect('/cadastrar');
         }
+
+        // if (Auth::attempt($credentials)) {
+        //     $request->session()->regenerate();
+        //     return redirect('/rgehome');
+        // }
 
 
         return back()->withErrors([

@@ -23,6 +23,7 @@ Route::post('/cadastrar/epi', [CadastrarController::class, 'cadastrarEpi'])->nam
 //rota gerenciar usuarios
 Route::get('/usuarios', [UsuarioController::class, 'index'])->name('usuarios.index')->middleware('auth');
 Route::post('/usuarios', [UsuarioController::class, 'store'])->name('usuarios.store')->middleware('auth');
+Route::get('/gerenciarfun', [UsuarioController::class, 'gerenciarfun'])->name('gerenciarfun')->middleware('auth');
 
 
 

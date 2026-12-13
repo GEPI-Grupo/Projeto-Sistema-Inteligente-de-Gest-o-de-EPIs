@@ -23,6 +23,8 @@ class UsuarioController extends Controller
             'cpf' => ['required', 'string', 'size:11', 'unique:usuario,cpf'],
             'senha' => ['required', 'min:6'],
             'tipo_usuario' => ['required', 'in:adm,funcionario,rge'],
+            'cargo'           => ['nullable', 'string', 'max:100'],
+            'setor'           => ['nullable', 'string', 'max:100'],
             'status' => ['required', 'boolean'],
         ], [
             'email.unique' => 'Este e-mail já está cadastrado.',

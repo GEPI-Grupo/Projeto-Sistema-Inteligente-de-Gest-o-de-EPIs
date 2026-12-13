@@ -49,7 +49,7 @@
 
         <h2 class="section-titulo">Gerenciamento do Sistema</h2>
         <section class="menu-grid">
-            <a href="#" class="menu-card">
+            <a href="{{ route('usuarios.index') }}" class="menu-card">
                 <span class="menu-icon">&#128101;</span>
                 <h3>Gerenciar funcionarios</h3>
                 <p>Acessos, cadastro e consulta de funcionários e RGE</p>

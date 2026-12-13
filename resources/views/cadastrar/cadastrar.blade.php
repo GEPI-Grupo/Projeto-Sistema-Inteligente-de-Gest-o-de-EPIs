@@ -69,7 +69,8 @@
                 <button type="submit"> Cadastrar </button>
             </form>
         </div>
-
+        <br>
+        <br>
         <div class="cadastrarepi">
 
             <form action="{{ route('cadastrar-epi') }}" method="POST">
@@ -166,7 +167,7 @@
 
         <br>
         <br>
-        
+
         <div>
 
             <?php if ($epis->count() > 0) { ?>

@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Route;
 
 
 Route::get('/', function () {
-    return redirect('/login');
+   return Auth::check() ? redirect('/rgehome') : redirect('/login');
 });
 //rota para o login adm
 Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login')->middleware('guest');

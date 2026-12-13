@@ -58,6 +58,7 @@
             <?php } else { ?>
             <p>Nenhum usuário cadastrado.</p>
             <?php } ?>
+            <button type="submit">Cadastrar novo funcionário</button>
         </div>
 </body>
 

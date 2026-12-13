@@ -10,7 +10,6 @@ class AuthController extends Controller
     public function showLoginForm()
     {
         return view('auth.Login');
-        
     }
 
     public function login(Request $request)
@@ -33,6 +32,11 @@ class AuthController extends Controller
             return redirect('/cadastrar');
         }
 
+        if (Auth::attempt($credentials)) {
+            $request->session()->regenerate();
+            return redirect('/rgehome');
+        }
+
 
         return back()->withErrors([
             'email' => 'E-mail ou senha incorretos.',
@@ -45,8 +49,6 @@ class AuthController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect('/Login');
+        return redirect('/login');
     }
 }
-
-?>

@@ -27,8 +27,12 @@ Route::post('/usuarios', [UsuarioController::class, 'store'])->name('usuarios.st
 
 
 
-Route::get('/admhome', function () {
-    return view('adm.admhome');
-})->middleware('auth')->name('admhome');
+// Route::get('/admhome', function () {
+//     return view('adm.admhome');
+// })->middleware('auth')->name('admhome');
+
+Route::get('/rgehome', function () {
+    return view('rge.rgehome');
+})->middleware('auth')->name('rgehome');
 
 ?>

@@ -6,23 +6,17 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::table('fornecedor', function (Blueprint $table) {
-            //
+            $table->renameColumn('e-mail', 'email');
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::table('fornecedor', function (Blueprint $table) {
-            //
+            $table->renameColumn('email', 'e-mail');
         });
     }
 };

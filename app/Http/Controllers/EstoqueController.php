@@ -134,9 +134,14 @@ class EstoqueController extends Controller
 
         return redirect()->route('estoque.index')->with('sucesso', 'Posição de estoque atualizada!');
     }
+    
+    public function destroy($id)
+    {
+        Estoque::findOrFail($id)->delete();
+        return redirect()->route('estoque.index')->with('sucesso', 'Item removido do controle de estoque.');
+    }
+}
 
         }
     }
-    }
 
-}

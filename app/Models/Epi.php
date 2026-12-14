@@ -2,8 +2,8 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Epi extends Model
@@ -11,12 +11,10 @@ class Epi extends Model
     use HasFactory;
 
     protected $table = 'epi';
-    protected $primaryKey = 'id';
-    public $timestamps = True;
+    protected $primaryKey = 'id_epi';
+    public $timestamps = true;
+
     protected $fillable = [
-        'idEstoque',
-        'idAlerta',
-        'idPedidoTroca',
         'nome',
         'descricao',
         'vida_util',
@@ -26,7 +24,6 @@ class Epi extends Model
     protected $casts = [
         'data_fabricacao' => 'datetime',
     ];
-
 
     public function estoques(): HasMany
     {

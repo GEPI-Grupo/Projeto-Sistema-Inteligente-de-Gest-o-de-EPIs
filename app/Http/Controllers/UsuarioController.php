@@ -6,6 +6,8 @@ use App\Models\Usuario;
 use HashContext;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use App\Models\Epi;
+use App\Models\Fornecedor;
 
 class UsuarioController extends Controller
 {
@@ -41,6 +43,14 @@ class UsuarioController extends Controller
         $epis = EPI::with('estoque')->orderByDesc('id_epi')->get();
         return view('rge.gerenciarepi', compact('epis'));
     }
+
+    public function gerenciarfornece()
+    {
+
+        $fornecedores = Fornecedor::all();
+        return view('rge.gerenciarfornece', compact('fornecedores'));
+    }
+
 
     public function store(Request $request)
     {

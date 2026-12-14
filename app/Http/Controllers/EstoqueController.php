@@ -65,6 +65,77 @@ class EstoqueController extends Controller
             ['quantidade_disponivel' => 0, 'quantidade_minima' => 10, 'localizacao' => 'Almoxarifado']
         );
 
+        if ($dados['tipo_movimentacao'] === 'Entrega' && $estoque->quantidade_disponivel < $dados['quantidade']){
+            return back()->withErrors([
+                'quantidade' => "saldo insuficiente! Disponivel em estoque: {$estoque->quantidade_disponivel} unidades(s)"
+            ]);
+        }
+        DB::transaction(function () use ($dados, $estoque){
+            if ($dados['tipo_movimentacao'] === 'Entrega') {
+                $estoque->quantidade_disponivel -= $dados['quantidade'];
+            }else {
+                $estoque->quantidade_disponivel += $dados['quantidade'];
+            }
+            $estoque->save();
+
+            MovimentacaoEstoque::create($dados);
+
+           
+            if ($dados['tipo_movimentacao'] === 'Entrega' && !empty($dados['idUsuario'])) {
+                $idEntrega = DB::table('entrega')->insertGetId([
+                    'idUsuario'    => $dados['idUsuario'],
+                    'data_entrega' => $dados['data_movimentacao'],
+                    'confirmacao'  => true,
+                    'created_at'   => now(),
+                    'updated_at'   => now(),
+                ]);
+
+                DB::table('compoe')->insert([
+                    'idEntrega' => $idEntrega,
+                    'idEpi'     => $dados['idEpi'],
+                ]);
+            }
+
+            if ($dados['tipo_movimentacao'] === 'Devolução' && !empty($dados['idUsuario'])) {
+                $idDevolucao = DB::table('devolucao')->insertGetId([
+                    'idUsuario'      => $dados['idUsuario'],
+                    'data_devolucao' => $dados['data_movimentacao'],
+                    'quantidade'     => $dados['quantidade'],
+                    'condicao'       => 'Devolvido no estoque',
+                    'observacao'     => $dados['observacao'] ?? null,
+                    'created_at'     => now(),
+                    'updated_at'     => now(),
+                ]);
+
+                DB::table('item_devolucao')->insert([
+                    'idDevolucao' => $idDevolucao,
+                    'idEpi'       => $dados['idEpi'],
+                    'quantidade'  => $dados['quantidade'],
+                    'condicao'    => 'Reutilizável',
+                    'created_at'  => now(),
+                    'updated_at'  => now(),
+                ]);
+            }
+        });
+
+        return redirect()->route('estoque.index')->with('sucesso', "{$dados['tipo_movimentacao']} registrada com sucesso!");
+    }
+
+    public function update(Request $request, $id)
+    {
+        $dados = $request->validate([
+            'quantidade_disponivel' => ['required', 'integer', 'min:0'],
+            'quantidade_minima'     => ['required', 'integer', 'min:0'],
+            'localizacao'           => ['required', 'string', 'max:100'],
+        ]);
+
+        $estoque = Estoque::findOrFail($id);
+        $estoque->update($dados);
+
+        return redirect()->route('estoque.index')->with('sucesso', 'Posição de estoque atualizada!');
+    }
+
+        }
     }
     }
 

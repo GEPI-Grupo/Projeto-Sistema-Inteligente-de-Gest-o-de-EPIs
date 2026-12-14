@@ -6,6 +6,8 @@ use App\Models\Usuario;
 use HashContext;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use App\Models\Epi;
+use App\Models\Fornecedor;
 
 class UsuarioController extends Controller
 {

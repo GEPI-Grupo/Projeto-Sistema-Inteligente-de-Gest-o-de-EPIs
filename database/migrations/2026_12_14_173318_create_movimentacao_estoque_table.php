@@ -12,7 +12,26 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('movimentacao_estoque', function (Blueprint $table) {
-            $table->id();
+            $table->id('id_movimentacao');
+
+            $table->unsigneBigInteger('idEpi');
+            $table->foreing('idEpi')
+                ->references('id_epi')
+                ->on('epi')
+                ->onDelete('cascade');
+
+            $table->unsigneBigInteger('idUsuario');
+            $table->foreing('idUsuario')
+                ->references('id_usuario')
+                ->on('usuario')
+                ->onDelete('set null');
+
+            $table->enum('tipo_movimentacao', ['Abastecimento', 'Entrega', 'Devolucao', 'Troca']);
+            $table->integer('quantidade');
+            $table->date('data_movimentacao');
+            $table->date('validade')-nullable();
+            $table->string('local_entrega', 100)->nullable();
+            $table->text('observacao')->nullable();
             $table->timestamps();
         });
     }

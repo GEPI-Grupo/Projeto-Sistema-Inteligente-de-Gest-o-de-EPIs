@@ -4,7 +4,9 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CadastrarController;
 use App\Http\Controllers\UsuarioController;
 use App\Http\Controllers\GerenciarusuarioController;
+use App\Http\Controllers\EstoqueController;
 use Illuminate\Support\Facades\Route;
+
 
 
 Route::get('/', function () {
@@ -29,6 +31,11 @@ Route::get('/gerenciarfun', [UsuarioController::class, 'gerenciarfun'])->name('g
 Route::get('/gerenciarepi', [UsuarioController::class, 'gerenciarepi'])->name('gerenciarepi')->middleware('auth');
 Route::get('/gerenciarfornece', [UsuarioController::class, 'gerenciarfornece'])->name('gerenciarfornece')->middleware('auth');
 
+//rota EstoqueController
+Route::get('/estoque', [EstoqueController::class, 'index'])->name('estoque.index')->middleware('auth');
+Route::get('/estoque/movimentar', [EstoqueController::class, 'movimentar'])->name('estoque.movimentar')->middleware('auth');
+Route::put('/estoque/{id}', [EstoqueController::class, 'update'])->name('estoque.update')->middleware('auth');
+Route::delete('/estoque/{id}', [EstoqueController::class, 'destroy'])->name('estoque.destroy')->middleware('auth');
 
 
 // Route::get('/admhome', function () {

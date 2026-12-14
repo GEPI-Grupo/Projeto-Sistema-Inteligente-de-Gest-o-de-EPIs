@@ -14,18 +14,17 @@ return new class extends Migration
         Schema::create('devolucao', function (Blueprint $table) {
             $table->id('id_devolucao');
 
-            //chave estrangeira (1)
+            //Chave Estrangeira Usuario(1)
             $table->unsignedBigInteger('idUsuario');
             $table->foreign('idUsuario')
                 ->references('id_usuario')
                 ->on('usuario')
                 ->onDelete('restrict');
 
-
             $table->dateTime('data_devolucao');
             $table->integer('quantidade');
             $table->string('condicao', 50);
-
+            $table->string('observacao', 150)->nullable();
             $table->timestamps();
         });
     }

@@ -11,19 +11,21 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('Pedido-de-Troca', function (Blueprint $table) {
-            $table->id('id_pedido_troca');
-            $table->datetime('data_solicitacao');
-            $table->string('motivo', 100); 
+        Schema::create('fornecedor', function (Blueprint $table) {
+            $table->id('id_fornecedor');
+            $table->string('nome_fornecedor', 100);
+            $table->string('cnpj', 14)->unique(); //apenas 14 digitos ex(12345678910111)
+            $table->string('telefone', 15);
+            $table->string('email')->unique();
             $table->timestamps();
         });
     }
-
+    
     /**
      * Reverse the migrations.
      */
     public function down(): void
     {
-        Schema::dropIfExists('Pedido-de-Troca');
+        Schema::dropIfExists('fornecedor');
     }
 };

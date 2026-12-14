@@ -11,27 +11,28 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('estoque', function (Blueprint $table) {
-            $table->id('id_estoque');
-
+        Schema::create('alerta', function (Blueprint $table) {
+            $table->id('id_alerta');
             
             $table->unsignedBigInteger('idEpi');
             $table->foreign('idEpi')
                 ->references('id_epi')
                 ->on('epi')
                 ->onDelete('restrict');
-            $table->integer('quantidade_disponivel');
-            $table->integer('quantidade_minima');
-            $table->string('localizacao', 100);
+
+            $table->string('tipo_alerta', 50);
+            $table->string('descricao_alerta' ,500);
+            $table->datetime('data_emissao');
             $table->timestamps();
         });
     }
+    
 
     /**
      * Reverse the migrations.
      */
     public function down(): void
     {
-        Schema::dropIfExists('estoque');
+        Schema::dropIfExists('alerta');
     }
 };

@@ -17,10 +17,9 @@ class CadastrarController extends Controller
         $usuarios = Usuario::all();
         $epis = Epi::with('estoques')->get();
         $estoques = Estoque::all();
-        // $fornecedores = Fornecedor::all();
-        // return view('cadastrar.cadastrar', compact('usuarios', 'epis', 'estoques', 'fornecedores'));
-        
-        return view('cadastrar.cadastrar', compact('usuarios', 'epis', 'estoques'));
+        $fornecedores = Fornecedor::all();
+        return view('cadastrar.cadastrar', compact('usuarios', 'epis', 'estoques', 'fornecedores'));
+
     }
     
 
@@ -90,5 +89,26 @@ class CadastrarController extends Controller
         );
 
         return redirect()->back()->with('sucesso', 'EPI cadastrado com sucesso!');
+    }
+
+    function cadastrarFornecedor(Request $request)
+    {
+        $request->validate([
+            'nome_fornecedor' => 'required|string|max:100',
+            'cnpj'            => 'required|string|max:14|unique:fornecedor,cnpj',
+            'telefone'        => 'nullable|string|max:15',
+            'email'           => 'nullable|email|max:150',
+        ]);
+
+        $nome_fornecedor = $request->input('nome_fornecedor');
+        $cnpj = $request->input('cnpj');
+        $telefone = $request->input('telefone');
+        $email = $request->input('email');
+
+        DB::insert("INSERT INTO fornecedor (nome_fornecedor, cnpj, telefone, email) 
+             VALUES (?, ?, ?, ?)",[$nome_fornecedor, $cnpj, $telefone, $email]
+        );
+
+        return redirect()->back()->with('sucesso', 'Fornecedor cadastrado com sucesso!');
     }
 }

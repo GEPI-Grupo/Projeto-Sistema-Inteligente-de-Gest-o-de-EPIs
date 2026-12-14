@@ -8,7 +8,8 @@ use Illuminate\Support\Facades\Route;
 
 
 Route::get('/', function () {
-   return Auth::check() ? redirect('/rgehome') : redirect('/login');
+    return redirect('/login');
+//    return Auth::check() ? redirect('/rgehome') : redirect('/login');
 });
 //rota para o login adm
 Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login')->middleware('guest');
@@ -19,6 +20,7 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout')->middl
 Route::get('/cadastrar', [CadastrarController::class, 'ShowCadastrar'])->name('cadastro');
 Route::post('/cadastrar/usuario', [CadastrarController::class, 'docadastrar'])->name('cadastrar-usuario');
 Route::post('/cadastrar/epi', [CadastrarController::class, 'cadastrarEpi'])->name('cadastrar-epi');
+Route::post('/cadastrar/fornecedor', [CadastrarController::class, 'cadastrarFornecedor'])->name('cadastrar-fornecedor');
 
 //rota gerenciar usuarios
 Route::get('/usuarios', [UsuarioController::class, 'index'])->name('usuarios.index')->middleware('auth');

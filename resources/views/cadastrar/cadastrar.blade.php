@@ -120,12 +120,42 @@
             </form>
 
         </div>
+        <br>
+        <br>
+
+        <div>
+            <form action="{{ route('cadastrar-fornecedor') }}" method="POST">
+                @csrf
+                <label for="nome_fornecedor">Nome do Fornecedor</label>
+                <input type="text" id="nome_fornecedor" name="nome_fornecedor" maxlength="100" placeholder="Digite o nome do fornecedor" required>
+                <br>
+                <br>
+
+                <label for="cnpj">CNPJ</label>
+                <input type="text" id="cnpj" name="cnpj" maxlength="14" placeholder="Digite o CNPJ" required>
+                <br>
+                <br>
+
+                <label for="telefone">Telefone</label>
+                <input type="text" id="telefone" name="telefone" maxlength="15" placeholder="Digite o telefone">
+                <br>
+                <br>
+
+                <label for="email">E-mail</label>
+                <input type="email" id="email" name="email" maxlength="150" placeholder="Digite o e-mail">
+                <br>
+                <br>
+
+                <button type="submit"> Cadastrar Fornecedor </button>
+            </form>
+        </div>
     </section>
 
     <br>
     <section class="historico">
         <div>
             <?php if (session('sucesso')) { ?>
+            <p><?= session('sucesso') ?></p>
             <?php } ?>
 
             <?php if ($usuarios->count() > 0) { ?>
@@ -198,6 +228,34 @@
             <p>Nenhum EPI cadastrado.</p>
             <?php } ?>
 
+        </div>
+
+        <div>
+            <?php if ($fornecedores->count() > 0) { ?>
+            <table border="2">
+                <thead>
+                    <h1>Historico de Fornecedores</h1>
+                    <tr>
+                        <th>Nome</th>
+                        <th>CNPJ</th>
+                        <th>Telefone</th>
+                        <th>E-mail</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php foreach ($fornecedores as $fornecedor) { ?>
+                    <tr>
+                        <td><?= $fornecedor->nome ?></td>
+                        <td><?= $fornecedor->cnpj ?></td>
+                        <td><?= $fornecedor->telefone ?></td>
+                        <td><?= $fornecedor->email ?></td>
+                    </tr>
+                    <?php } ?>
+                </tbody>
+            </table>
+            <?php } else { ?>
+            <p>Nenhum fornecedor cadastrado.</p>
+            <?php } ?>
         </div>
 
     </section>

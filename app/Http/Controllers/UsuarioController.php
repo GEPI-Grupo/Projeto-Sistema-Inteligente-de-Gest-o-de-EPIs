@@ -35,6 +35,13 @@ class UsuarioController extends Controller
         return view('rge.gerenciarfun', compact('usuarios'));
     }
 
+    public function gerenciarepi()
+    {
+
+        $epis = EPI::with('estoque')->orderByDesc('id_epi')->get();
+        return view('rge.gerenciarepi', compact('epis'));
+    }
+
     public function store(Request $request)
     {
         $dados = $request->validate([

@@ -55,7 +55,7 @@
                 <p>Acessos, cadastro e consulta de funcionários e RGE</p>
             </a>
 
-            <a href="{{ route('gerebciarepi') }}" class="menu-card">
+            <a href="{{ route('gerenciarepi') }}" class="menu-card">
                 <span class="menu-icon">&#128737;</span>
                 <h3>Gerenciar EPIs</h3>
                 <p>Cadastrar, consulta e gerenciar EPIs</p>

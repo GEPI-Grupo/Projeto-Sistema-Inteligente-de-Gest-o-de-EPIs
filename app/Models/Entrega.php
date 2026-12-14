@@ -1,6 +1,7 @@
 <?php
 
-use App\Models\Usuario;
+namespace App\Models;
+
 use Illuminate\Database\Elloquent\Attributes\HasFactory;
 use Illuminate\Database\Elloquent\Model;
 use Illuminate\Database\Elloquent\Relations\BelongsTo;

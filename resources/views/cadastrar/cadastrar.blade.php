@@ -215,7 +215,7 @@
                 <tbody>
                     <?php foreach ($epis as $epi) { ?>
                     <tr>
-                        <td><?= $epi->nome ?></td>
+                        <td><?= $epi->nome_epi ?></td>
                         <td><?= $epi->descricao ?></td>
                         <td><?= $epi->vida_util ?></td>
                         <td><?= $epi->data_fabricacao ?></td>

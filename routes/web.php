@@ -26,7 +26,7 @@ Route::post('/cadastrar/fornecedor', [CadastrarController::class, 'cadastrarForn
 Route::get('/usuarios', [UsuarioController::class, 'index'])->name('usuarios.index')->middleware('auth');
 Route::post('/usuarios', [UsuarioController::class, 'store'])->name('usuarios.store')->middleware('auth');
 Route::get('/gerenciarfun', [UsuarioController::class, 'gerenciarfun'])->name('gerenciarfun')->middleware('auth');
-
+Route::get('/gerenciarepi', [UsuarioController::class, 'gerenciarepi'])->name('gerenciar')->middleware('auth');
 
 
 

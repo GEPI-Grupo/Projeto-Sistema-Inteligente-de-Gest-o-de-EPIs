@@ -14,6 +14,6 @@ class Fornecedor extends Model
         'nome_fornecedor',
         'cnpj',
         'telefone',
-        'e-mail',
+        'email',
     ];
 }

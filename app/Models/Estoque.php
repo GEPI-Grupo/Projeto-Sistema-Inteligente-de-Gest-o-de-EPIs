@@ -1,8 +1,10 @@
 <?php
 
 namespace App\Models;
-
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+
 
 class Estoque extends Model
 {
@@ -14,7 +16,7 @@ class Estoque extends Model
 
     protected $fillable = [
         'idEpi',
-        'quantidade_disponível',
+        'quantidade_disponivel',
         'quantidade_minima',
         'localizacao',
     ];
@@ -26,19 +28,12 @@ class Estoque extends Model
 
     public function epi(): BelonsgTo
     {
-    return $this->belongsTo(Epi::class, 'idEpi', 'id_epi');
+        return $this->belongsTo(Epi::class, 'idEpi', 'id_epi');
     }
 
- }
-        // Schema::create('estoque', function (Blueprint $table) {
-        //     $table->id('id_estoque');
-        //     $table->unsignedBigInteger('idEpi');
-        //     $table->foreign('idEpi')
-        //         ->references('id_epi')
-        //         ->on('epi')
-        //         ->onDelete('restrict');
-        //     $table->integer('quantidade_disponivel');
-        //     $table->integer('quantidade_minima');
-        //     $table->string('localizacao', 100);
-        //     $table->timestamps();
-        // });
+    public function fornecedor(): BelongsTo
+    {
+        return $this->belongsTo(Fornecedor::class, 'idFornecedor', 'id_fornecedor');
+    }
+
+}

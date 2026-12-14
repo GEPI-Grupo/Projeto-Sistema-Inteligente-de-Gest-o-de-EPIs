@@ -13,12 +13,20 @@ return new class extends Migration
     {
         Schema::create('alerta', function (Blueprint $table) {
             $table->id('id_alerta');
+            
+            $table->unsignedBigInteger('idEpi');
+            $table->foreign('idEpi')
+                ->references('id_epi')
+                ->on('epi')
+                ->onDelete('restrict');
+
             $table->string('tipo_alerta', 50);
             $table->string('descricao_alerta' ,500);
-            $table->dateTime('data_emissao');
+            $table->datetime('data_emissao');
             $table->timestamps();
         });
     }
+    
 
     /**
      * Reverse the migrations.

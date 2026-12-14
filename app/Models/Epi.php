@@ -3,9 +3,13 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Epi extends Model
 {
+    use HasFactory;
+
     protected $table = 'epi';
     protected $primaryKey = 'id';
     public $timestamps = True;
@@ -24,22 +28,18 @@ class Epi extends Model
     ];
 
 
-    public function estoque()
+    public function estoques(): HasMany
     {
-        return $this->belongsTo(Estoque::class, 'idEstoque', 'id_estoque');
+        return $this->hasMany(Estoque::class, 'idEpi', 'id_epi');
     }
 
- 
-    public function alerta()
+    public function alertas(): HasMany
     {
-        return $this->belongsTo(Alerta::class, 'idAlerta', 'id_alerta');
+        return $this->hasMany(Alerta::class, 'idEpi', 'id_epi');
     }
 
-
-    public function pedidoTroca()
+    public function pedidosTroca(): HasMany
     {
-        return $this->belongsTo(PedidoTroca::class, 'idPedidoTroca', 'id_pedido_troca');
+        return $this->hasMany(PedidoTroca::class, 'idEpi', 'id_epi');
     }
-
 }
-

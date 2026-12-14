@@ -16,11 +16,11 @@ return new class extends Migration
             $table->string('nome_fornecedor', 100);
             $table->string('cnpj', 14)->unique(); //apenas 14 digitos ex(12345678910111)
             $table->string('telefone', 15);
-            $table->string('e-mail')->unique();
+            $table->string('email')->unique();
             $table->timestamps();
         });
     }
-
+    
     /**
      * Reverse the migrations.
      */

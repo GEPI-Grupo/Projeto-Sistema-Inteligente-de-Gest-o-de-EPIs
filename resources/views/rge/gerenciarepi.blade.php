@@ -14,7 +14,7 @@
                 <p><?= htmlspecialchars(session('sucesso')) ?></p>
             <?php } ?>
 
-            <?php if ($epi->count() > 0) { ?>
+            <?php if ($epis->count() > 0) { ?>
                 <table>
                     <thead>
                         <tr>

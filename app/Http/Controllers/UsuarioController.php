@@ -48,7 +48,7 @@ class UsuarioController extends Controller
     {
 
         $fornecedores = Fornecedor::all();
-        return view('rge.gerenciarepi', compact('fornecedores'));
+        return view('rge.gerenciarfornece', compact('fornecedores'));
     }
 
 

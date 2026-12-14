@@ -38,7 +38,7 @@
             </section>
         @endif
 
-        <!-- 3 CARDS DE RESUMO -->
+        
         <section class="kpi-grid">
             <article class="kpi-card">
                 <span class="kpi-icon">&#128230;</span>
@@ -65,7 +65,7 @@
             </article>
         </section>
 
-        <!-- PESQUISA E FILTRO -->
+        
         <form action="{{ route('estoque.index') }}" method="GET" class="filter-row">
             <input type="text" name="busca" value="{{ request('busca') }}" placeholder="Pesquisar pelo nome ou ID...">
             <select name="situacao" onchange="this.form.submit()">
@@ -76,7 +76,7 @@
             </select>
         </form>
 
-        <!-- BOTÕES DE AÇÃO -->
+        
         <section class="action-row">
             <button type="button" class="btn-verde-grande" onclick="abrirModal('modalSeletor')">
                 &#128230; + Registrar movimentação no Estoque
@@ -86,7 +86,7 @@
             </button>
         </section>
 
-        <!-- POSIÇÃO ATUAL DO ESTOQUE -->
+    
         <section class="panel-card">
             <header class="panel-header">
                 <hgroup>
@@ -134,7 +134,7 @@
             </table>
         </section>
 
-        <!-- HISTÓRICO DE MOVIMENTAÇÃO EM ESTOQUE -->
+        
         <section class="panel-card">
             <header class="panel-header">
                 <h2>Histórico de movimentação em estoque</h2>

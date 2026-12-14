@@ -11,26 +11,28 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('Pedido-de-Troca', function (Blueprint $table) {
-            $table->id('id_pedido_troca');
-
+        Schema::create('alerta', function (Blueprint $table) {
+            $table->id('id_alerta');
+            
             $table->unsignedBigInteger('idEpi');
             $table->foreign('idEpi')
                 ->references('id_epi')
                 ->on('epi')
                 ->onDelete('restrict');
-                
-            $table->datetime('data_solicitacao');
-            $table->string('motivo', 100); 
+
+            $table->string('tipo_alerta', 50);
+            $table->string('descricao_alerta' ,500);
+            $table->datetime('data_emissao');
             $table->timestamps();
         });
     }
+    
 
     /**
      * Reverse the migrations.
      */
     public function down(): void
     {
-        Schema::dropIfExists('Pedido-de-Troca');
+        Schema::dropIfExists('alerta');
     }
 };

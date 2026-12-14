@@ -11,14 +11,8 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('item_entrega', function (Blueprint $table) {
-            $table->id('id_item');
-
-            $table->unsignedBigInteger('idEntrega');
-            $table->foreign('idEntrega')
-                ->references('id_entrega')
-                ->on('entrega')
-                ->onDelete('restrict');
+        Schema::create('item_devolucao', function (Blueprint $table) {
+            $table->id('id_item_devolucao');
 
             $table->unsignedBigInteger('idDevolucao');
             $table->foreign('idDevolucao')
@@ -26,8 +20,14 @@ return new class extends Migration
                 ->on('devolucao')
                 ->onDelete('restrict');
 
+            $table->unsignedBigInteger('idEpi');
+            $table->foreign('idEpi')
+                ->references('id_epi')
+                ->on('epi')
+                ->onDelete('restrict');
+
             $table->integer('quantidade');
-            $table->string('observacao', 150);
+            $table->string('condicao', 50);
             $table->timestamps();
         });
     }
@@ -37,6 +37,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('item_entrega');
+        Schema::dropIfExists('item_devolucao');
     }
 };

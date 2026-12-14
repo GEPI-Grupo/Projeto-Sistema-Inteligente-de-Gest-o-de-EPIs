@@ -16,6 +16,8 @@ class Usuario extends Model
         'email',
         'cpf',
         'tipo_usuario',
+        'cargo',
+        'setor',
         'status',
     ];
     protected $hidden = [

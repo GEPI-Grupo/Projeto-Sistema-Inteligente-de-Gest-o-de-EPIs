@@ -17,9 +17,12 @@ return new class extends Migration
             // CHAVES ESTRANGEIRAS (1)
             $table->unsignedBigInteger('idUsuario');
             $table->foreign('idUsuario')
-                  ->references('id_usuario')
-                  ->on('usuario')
-                  ->onDelete('restrict');
+                ->references('id_usuario')
+                ->on('usuario')
+                ->onDelete('restrict');
+
+            $table->dateTime('data_entrega');
+            $table->boolean('confirmacao')->default(false);
             $table->timestamps();
         });
     }

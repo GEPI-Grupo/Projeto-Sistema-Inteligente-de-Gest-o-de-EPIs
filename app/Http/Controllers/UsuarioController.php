@@ -44,6 +44,14 @@ class UsuarioController extends Controller
         return view('rge.gerenciarepi', compact('epis'));
     }
 
+    public function gerenciarfornece()
+    {
+
+        $fornecedores = Fornecedor::all();
+        return view('rge.gerenciarepi', compact('fornecedores'));
+    }
+
+
     public function store(Request $request)
     {
         $dados = $request->validate([

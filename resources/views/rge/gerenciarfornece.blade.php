@@ -33,6 +33,9 @@
             <p>Nenhum fornecedor cadastrado.</p>
             <?php } ?>
         </div>
+        <div>
+            <button type="submit">Cadastrar Novo Fornecedor</button>
+        </div>
     </section>
 </body>
 </html>

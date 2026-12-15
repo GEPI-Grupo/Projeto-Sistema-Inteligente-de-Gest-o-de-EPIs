@@ -34,6 +34,12 @@ Route::get('/gerenciarfun', [UsuarioController::class, 'gerenciarfun'])->name('g
 Route::get('/gerenciarepi', [EpiController::class, 'gerenciarepi'])->name('gerenciarepi')->middleware('auth');
 Route::get('/gerenciarfornece', [FornecedorController::class, 'gerenciarfornece'])->name('gerenciarfornece')->middleware('auth');
 
+//Rota para atualizar
+Route::put('/usuarios/{ìd}',[UsuarioController::class, 'atualizarfun'])->name('atualizarfun')->middleware('auth');
+
+//Rota para editar
+Route::patch('/usuarios/{id}/status', [UsuarioController::class, 'editarfun'])->name('editarfun')->middleware('auth');
+
 //rota EstoqueController
 Route::get('/estoque', [EstoqueController::class, 'index'])->name('estoque.index')->middleware('auth');
 Route::post('/estoque/movimentar', [EstoqueController::class, 'movimentar'])->name('estoque.movimentar')->middleware('auth');

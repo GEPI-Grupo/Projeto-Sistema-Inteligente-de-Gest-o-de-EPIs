@@ -63,4 +63,39 @@ class UsuarioController extends Controller
 
         return redirect()->route('usuarios.index')->with('sucesso', 'Usuário cadastrado com sucesso!');
     }
+
+    public function atualizarfun(Request $request, $id)
+    {
+        
+        $usuario = Usuario::where('id_usuario', $id)->firstOrFail();
+
+        $dados = $request->validate([
+            'nome'            => ['required', 'string', 'max:255'],
+            'data_nascimento' => ['required', 'date'],
+            'email'           => ['required', 'email', 'unique:usuario,email,' . $usuario->id_usuario . ',id_usuario'],
+            'cpf'             => ['required', 'string', 'max:14', 'unique:usuario,cpf,' . $usuario->id_usuario . ',id_usuario'],
+            'setor'           => ['required', 'string', 'max:100'],
+            'cargo'           => ['required', 'string', 'max:100'],
+            'tipo_usuario'    => ['required', 'string'],
+            'status'          => ['required', 'boolean'],
+        ]);
+
+       
+        if ($request->filled('password')) {
+            $dados['password'] = Hash::make($request->password);
+        }
+
+        $usuario->update($dados);
+
+        return redirect()->route('gerenciarfun')->with('sucesso', 'Funcionário atualizado com sucesso!');
+    }
+
+    public function editarfun($id)
+    {
+        $usuario = Usuario::where('id_usuario', $id)->firstOrFail();
+        $usuario->status = !$usuario->status;
+        $usuario->save();
+
+        return redirect()->route('gerenciarfun')->with('sucesso', 'Status do funcionário alterado!');
+    }
 }

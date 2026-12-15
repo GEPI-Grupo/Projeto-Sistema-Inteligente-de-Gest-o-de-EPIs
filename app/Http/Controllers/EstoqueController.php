@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 
  use App\Models\Fornecedor;
- use App\Models\PedidoAbastecimento;
 use App\Models\Epi;
 use App\Models\Estoque;
 use App\Models\MovimentacaoEstoque;

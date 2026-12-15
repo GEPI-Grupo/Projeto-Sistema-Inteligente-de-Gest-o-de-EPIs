@@ -26,6 +26,6 @@ class Entrega extends Model
 
         public function usuario(): BelongsTo
         {
-            return $this->belongsTo (Usuario::class, 'idUsuario', 'id_ususario');
+            return $this->belongsTo (Usuario::class, 'idUsuario', 'id_usuario');
         }
 }

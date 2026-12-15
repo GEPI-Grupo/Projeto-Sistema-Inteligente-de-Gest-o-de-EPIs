@@ -180,7 +180,7 @@
         </article>
     </section>
 
-    <!-- MODAL 2: REGISTRAR ENTREGA DE EPI -->
+
     <section id="modalEntrega" class="modal-overlay" onclick="fecharSeClicarFora(event, 'modalEntrega')">
         <article class="modal-form-box">
             <header class="modal-form-header">

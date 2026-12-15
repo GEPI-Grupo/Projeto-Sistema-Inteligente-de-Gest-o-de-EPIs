@@ -124,7 +124,7 @@
                 <h2>Editar Funcionário</h2>
                 <button type="button" onclick="document.getElementById('modaleditarfun').close()">X</button>
             </div>
-            <form id="formEditarFuncionario" action="{{ route('atualizarfun') }}" method="POST"> 
+            <form id="formEditarFuncionario" action="" method="POST"> 
                 @csrf @method('PUT') 
                 <div>
                 <label for="edit_nome">Nome Completo:</label>

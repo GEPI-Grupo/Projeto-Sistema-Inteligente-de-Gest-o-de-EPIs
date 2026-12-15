@@ -13,7 +13,7 @@
         <section>
             <h1>Sistema de Gestão de EPIs</h1>
             <p>Controle de Estoque</p>
-            <a href="{{ route('admhome') }}">&larr; Voltar ao Painel</a>
+            <a href="{{ route('rgehome') }}">&larr; Voltar ao Painel</a>
         </section>
         <section class="topbar-right">
             <p class="pills">

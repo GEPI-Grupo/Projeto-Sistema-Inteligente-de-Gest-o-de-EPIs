@@ -52,7 +52,6 @@ class EstoqueController extends Controller
             'historico'
         ));
 
-
     }
 
     public function movimentar(Request $request)

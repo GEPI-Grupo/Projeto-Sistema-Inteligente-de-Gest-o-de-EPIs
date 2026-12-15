@@ -12,13 +12,11 @@ use App\Models\Estoque;
 
 class EpiController extends Controller
 {
-    function ShowCadastrar()
+    public function gerenciarepi()
     {
-        $epis = Epi::with('estoques')->get();
-        $estoques = Estoque::all();
-        $fornecedores = Fornecedor::all();
-        return view('cadastrar.cadastrar', compact('usuarios', 'epis', 'estoques', 'fornecedores'));
 
+        $epis = EPI::with('estoque')->orderByDesc('id_epi')->get();
+        return view('epi.gerenciarepi', compact('epis'));
     }
     
 

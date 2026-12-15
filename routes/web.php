@@ -40,6 +40,9 @@ Route::post('/estoque/movimentar', [EstoqueController::class, 'movimentar'])->na
 Route::put('/estoque/{id}', [EstoqueController::class, 'update'])->name('estoque.update')->middleware('auth');
 Route::delete('/estoque/{id}', [EstoqueController::class, 'destroy'])->name('estoque.destroy')->middleware('auth');
 
+//rota pedido de abastecimento
+Route::post('/estoque/pedido-abastecimento', [EstoqueController::class, 'solicitarAbastecimento'])->name('estoque.pedido')->middleware('auth');
+
 //rota para voltar
 Route::get('/admhome', function () {
     return view('adm.admhome');

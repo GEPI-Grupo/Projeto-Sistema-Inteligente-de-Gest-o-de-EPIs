@@ -2,9 +2,13 @@
 
 namespace App\Http\Controllers;
 
+
+ use App\Models\Fornecedor;
+ use App\Models\PedidoAbastecimento;
 use App\Models\Epi;
 use App\Models\Estoque;
 use App\Models\MovimentacaoEstoque;
+use App\Models\PedidoAbastecimento;
 use App\Models\Usuario;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -48,6 +52,8 @@ class EstoqueController extends Controller
             'funcionarios',
             'historico'
         ));
+
+
     }
 
     public function movimentar(Request $request)
@@ -122,6 +128,20 @@ class EstoqueController extends Controller
         });
 
         return redirect()->route('estoque.index')->with('sucesso', "{$dados['tipo_movimentacao']} registrada com sucesso!");
+    }
+
+    public function solicitarAbastecimento(Request $request){
+        $dados = $request->validate([
+            'idFornecedor' => ['required', 'exists:fornecedor,id_fornecedor'],
+            'idEpi' => ['required', 'exists:epi,id_epi'],
+            'quantidade' => ['required', 'integer', 'min:1'],
+            'data_limite' => ['required', 'date'],
+            'local_entrega' => ['required', 'string', 'max:100']
+        ]);
+        $dados['status'] = 'Pendente';
+
+        PedidoAbastecimento::create($dados);
+        return redirect()->route('estoque.index')->with('sucesso', 'Pedido de abastecimento enviado ao fornecedor com sucesso');
     }
 
     public function update(Request $request, $id)

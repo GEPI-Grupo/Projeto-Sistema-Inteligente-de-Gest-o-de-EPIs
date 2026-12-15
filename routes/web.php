@@ -35,7 +35,7 @@ Route::get('/gerenciarepi', [EpiController::class, 'gerenciarepi'])->name('geren
 Route::get('/gerenciarfornece', [FornecedorController::class, 'gerenciarfornece'])->name('gerenciarfornece')->middleware('auth');
 
 //Rota para atualizar
-Route::put('/usuarios/{ìd}',[UsuarioController::class, 'atualizarfun'])->name('atualizarfun')->middleware('auth');
+Route::put('/usuarios/{id}',[UsuarioController::class, 'atualizarfun'])->name('atualizarfun')->middleware('auth');
 
 //Rota para editar
 Route::patch('/usuarios/{id}/status', [UsuarioController::class, 'editarfun'])->name('editarfun')->middleware('auth');

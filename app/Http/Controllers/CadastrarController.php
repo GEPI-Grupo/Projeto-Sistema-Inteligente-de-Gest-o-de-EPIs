@@ -19,9 +19,8 @@ class CadastrarController extends Controller
         $estoques = Estoque::all();
         $fornecedores = Fornecedor::all();
         return view('cadastrar.cadastrar', compact('usuarios', 'epis', 'estoques', 'fornecedores'));
-
     }
-    
+
 
     public function docadastrar(Request $request)
     {
@@ -105,7 +104,8 @@ class CadastrarController extends Controller
         $telefone = $request->input('telefone');
         $email = $request->input('email');
 
-        DB::insert("INSERT INTO fornecedor (nome_fornecedor, cnpj, telefone, email) 
+        DB::insert(
+            "INSERT INTO fornecedor (nome_fornecedor, cnpj, telefone, email) 
              VALUES (?, ?, ?, ?)",[$nome_fornecedor, $cnpj, $telefone, $email]
         );
 

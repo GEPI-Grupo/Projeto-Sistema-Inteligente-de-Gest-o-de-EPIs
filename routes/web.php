@@ -1,11 +1,14 @@
 <?php
 
+use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CadastrarController;
+use App\Http\Controllers\EpiController;
 use App\Http\Controllers\UsuarioController;
 use App\Http\Controllers\GerenciarusuarioController;
 use App\Http\Controllers\EstoqueController;
-use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\FornecedorController; 
+
 
 
 
@@ -28,19 +31,19 @@ Route::post('/cadastrar/fornecedor', [CadastrarController::class, 'cadastrarForn
 Route::get('/usuarios', [UsuarioController::class, 'index'])->name('usuarios.index')->middleware('auth');
 Route::post('/usuarios', [UsuarioController::class, 'store'])->name('usuarios.store')->middleware('auth');
 Route::get('/gerenciarfun', [UsuarioController::class, 'gerenciarfun'])->name('gerenciarfun')->middleware('auth');
-Route::get('/gerenciarepi', [UsuarioController::class, 'gerenciarepi'])->name('gerenciarepi')->middleware('auth');
-Route::get('/gerenciarfornece', [UsuarioController::class, 'gerenciarfornece'])->name('gerenciarfornece')->middleware('auth');
+Route::get('/gerenciarepi', [EpiController::class, 'gerenciarepi'])->name('gerenciarepi')->middleware('auth');
+Route::get('/gerenciarfornece', [FornecedorController::class, 'gerenciarfornece'])->name('gerenciarfornece')->middleware('auth');
 
 //rota EstoqueController
 Route::get('/estoque', [EstoqueController::class, 'index'])->name('estoque.index')->middleware('auth');
-Route::get('/estoque/movimentar', [EstoqueController::class, 'movimentar'])->name('estoque.movimentar')->middleware('auth');
+Route::post('/estoque/movimentar', [EstoqueController::class, 'movimentar'])->name('estoque.movimentar')->middleware('auth');
 Route::put('/estoque/{id}', [EstoqueController::class, 'update'])->name('estoque.update')->middleware('auth');
 Route::delete('/estoque/{id}', [EstoqueController::class, 'destroy'])->name('estoque.destroy')->middleware('auth');
 
-
-// Route::get('/admhome', function () {
-//     return view('adm.admhome');
-// })->middleware('auth')->name('admhome');
+//rota para voltar
+Route::get('/admhome', function () {
+    return view('adm.admhome');
+})->middleware('auth')->name('admhome');
 
 Route::get('/rgehome', function () {
     return view('rge.rgehome');

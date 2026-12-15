@@ -166,3 +166,97 @@
             </table>
         </section>
     </main>
+    
+        <!-- MODAL 1: SELECIONAR TIPO DE MOVIMENTAÇÃO -->
+    <section id="modalSeletor" class="modal-overlay" onclick="fecharSeClicarFora(event, 'modalSeletor')">
+        <article class="modal-seletor-box">
+            <h3>Selecionar o tipo de movimentação</h3>
+            <nav class="seletor-btns">
+                <button type="button" class="btn-opcao-mov" onclick="trocarModal('modalSeletor', 'modalDevolucao')">&#10003; Devolução</button>
+                <button type="button" class="btn-opcao-mov" onclick="trocarModal('modalSeletor', 'modalEntrega')">&#10003; Entrega</button>
+                <button type="button" class="btn-opcao-mov" onclick="trocarModal('modalSeletor', 'modalAbastecimento')">&#10003; Abastecimento</button>
+                <button type="button" class="btn-cancelar-modal" onclick="fecharModal('modalSeletor')">Fechar</button>
+            </nav>
+        </article>
+    </section>
+
+    <!-- MODAL 2: REGISTRAR ENTREGA DE EPI -->
+    <section id="modalEntrega" class="modal-overlay" onclick="fecharSeClicarFora(event, 'modalEntrega')">
+        <article class="modal-form-box">
+            <header class="modal-form-header">
+                <span>&#128666;</span>
+                <hgroup>
+                    <h2>Registrar Entrega de EPI</h2>
+                    <p>Associe um EPI a um funcionário e registre a entrega</p>
+                </hgroup>
+            </header>
+
+            <form action="{{ route('estoque.movimentar') }}" method="POST" class="modal-two-cols">
+                @csrf
+                <input type="hidden" name="tipo_movimentacao" value="Entrega">
+
+                <fieldset class="cream-panel">
+                    <section class="form-grid-2">
+                        <p class="field-box">
+                            <label>Funcionário</label>
+                            <select name="idUsuario" required onchange="atualizarResumo('entrega', this)">
+                                <option value="">Selecione...</option>
+                                @foreach ($funcionarios as $func)
+                                    <option value="{{ $func->id_usuario }}">{{ $func->nome }}</option>
+                                @endforeach
+                            </select>
+                        </p>
+                        <p class="field-box">
+                            <label>EPIs</label>
+                            <select name="idEpi" required onchange="atualizarResumoEpi('entrega', this)">
+                                <option value="">Selecione o EPI...</option>
+                                @foreach ($epis as $epi)
+                                    <option value="{{ $epi->id_epi }}">{{ $epi->nome }}</option>
+                                @endforeach
+                            </select>
+                        </p>
+                    </section>
+
+                    <section class="form-grid-2">
+                        <p class="field-box">
+                            <label>Data de Entrega</label>
+                            <input type="date" name="data_movimentacao" value="{{ date('Y-m-d') }}" required>
+                        </p>
+                        <p class="field-box">
+                            <label>Quantidade</label>
+                            <input type="number" name="quantidade" value="1" min="1" required oninput="document.getElementById('resumo-entrega-qtd').innerText = 'Quantidade: ' + this.value">
+                        </p>
+                    </section>
+
+                    <section class="form-grid-2">
+                        <p class="field-box">
+                            <label>Validade</label>
+                            <input type="date" name="validade" onchange="document.getElementById('resumo-entrega-val').innerText = 'Validade: ' + this.value">
+                        </p>
+                        <p class="field-box">
+                            <label>Local de Entrega</label>
+                            <input type="text" name="local_entrega" placeholder="Ex: Produção / Almoxarifado">
+                        </p>
+                    </section>
+
+                    <p class="field-box">
+                        <label>Observações (Opcional)</label>
+                        <textarea name="observacao" rows="3" placeholder="Digite algo..."></textarea>
+                    </p>
+
+                    <footer class="modal-footer-btns">
+                        <button type="submit" class="btn-confirmar-modal">&#10003; REGISTRAR E CONFIRMAR A ENTREGA</button>
+                        <button type="button" class="btn-cancelar-modal" onclick="fecharModal('modalEntrega')">&larr; CANCELAR</button>
+                    </footer>
+                </fieldset>
+
+                <aside class="cream-panel">
+                    <strong>Resumo da Entrega</strong>
+                    <p class="resumo-card-verde" id="resumo-entrega-epi">&#129686; Selecione um EPI</p>
+                    <p class="resumo-pill" id="resumo-entrega-user">&#128100; Funcionário não selecionado</p>
+                    <p class="resumo-pill" id="resumo-entrega-qtd">&#128230; Quantidade: 1</p>
+                    <p class="resumo-pill" id="resumo-entrega-val">&#128197; Validade: --/--/----</p>
+                </aside>
+            </form>
+        </article>
+    </section>

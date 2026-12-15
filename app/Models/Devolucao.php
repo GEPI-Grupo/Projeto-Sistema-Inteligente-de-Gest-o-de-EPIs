@@ -33,7 +33,7 @@ class Devolucao extends Model
     return $this->belongsTo(Usuario::class, 'idUsuario', 'id_usuario'); 
 }
 
-public function itens(): HasMany
+public function item_devolucao(): HasMany
 {
     return $this->hasMany(Item_Devolucao::class, 'idDevolucao', 'id_devolucao');
 }

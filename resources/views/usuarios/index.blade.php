@@ -462,3 +462,47 @@
             </form>
         </article>
     </section>
+    
+    <!-- java -->
+    <script>
+        function abrirModal(id) {
+            document.getElementById(id).style.display = 'flex';
+        }
+
+        function fecharModal(id) {
+            document.getElementById(id).style.display = 'none';
+        }
+
+        function trocarModal(atual, proximo) {
+            fecharModal(atual);
+            abrirModal(proximo);
+        }
+
+        function fecharSeClicarFora(event, id) {
+            if (event.target.id === id) {
+                fecharModal(id);
+            }
+        }
+
+        function atualizarResumo(prefixo, selectElement) {
+            const texto = selectElement.options[selectElement.selectedIndex].text;
+            document.getElementById('resumo-' + prefixo + '-user').innerText = '👤 ' + texto;
+        }
+
+        function atualizarResumoEpi(prefixo, selectElement) {
+            const texto = selectElement.options[selectElement.selectedIndex].text;
+            document.getElementById('resumo-' + prefixo + '-epi').innerText = '🪖 ' + texto;
+        }
+
+        function abrirModalEditar(id, qtd, min, loc) {
+            document.getElementById('formEditarEstoque').action = '/estoque/' + id;
+            document.getElementById('edit_qtd').value = qtd;
+            document.getElementById('edit_min').value = min;
+            document.getElementById('edit_loc').value = loc;
+            abrirModal('modalEditar');
+        }
+    </script>
+
+</body>
+</html>
+    

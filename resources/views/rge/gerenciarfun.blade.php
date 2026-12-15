@@ -58,13 +58,15 @@
             <?php } else { ?>
                 <p>Nenhum usuário cadastrado.</p>
             <?php } ?>
-            <button type="submit">Cadastrar novo funcionário</button>
+            <button type="button" onclick="document.getElementById('modalcadastrarfun').showModal()">
+    Cadastrar novo funcionário
+</button>
         </div>
 
         <dialog id="modalcadastrarfun">
             <div>
                 <h2>Cadastrar Novo Funcionário</h2>
-                <button type="button" onclick="document.getElementById('modalCadastroFuncionario').close()">X</button>
+               <button type="button" onclick="document.getElementById('modalcadastrarfun').close()">X</button>
             </div>
             <form action="{{ route('usuarios.store') }}" method="POST">
                 @csrf
@@ -113,7 +115,7 @@
                 </div>
                 <br>
                 <div>
-                    <button type="button" onclick="document.getElementById('modalCadastroFuncionario').close()">Cancelar</button>
+                    <button type="button" onclick="document.getElementById('modalcadastrarfun').close()">Cancelar</button>
                     <button type="submit">Salvar Funcionário</button>
                 </div>
             </form>
@@ -184,7 +186,7 @@
                 </div>
                 <br>
                 <div>
-                    <button type="button" onclick="document.getElementById('modalEditarFuncionario').close()">Cancelar </button>
+                    <button type="button" onclick="document.getElementById('modaleditarfun').close()">Cancelar </button>
 
                     <button type="submit">Salvar Alterações</button>
                 </div>

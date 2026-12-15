@@ -27,4 +27,6 @@ class movimentacao_estoque extends Model
     {
         return $this->belongsTo(movimentacao_estoque::class, 'idEpi')    
     }
+
+    public
 }

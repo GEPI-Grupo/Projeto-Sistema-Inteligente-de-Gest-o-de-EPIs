@@ -22,13 +22,12 @@ class movimentacao_estoque extends Model
         'data_movimentacao',
         'validade',
         'local_entrega',
-        'obersavao'
+        'obersavao',
     ]
     protected $casts = [
         'quantidade' => 'integer',
         'data_movimentacao' => 'datetime',
         'validade' => 'datetime',
-
     ] 
 
     public function Epi(): BelongsTo 

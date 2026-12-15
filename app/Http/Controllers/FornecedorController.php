@@ -10,7 +10,7 @@ use App\Models\Epi;
 use App\Models\Fornecedor;
 use App\Models\Estoque;
 
-class CadastrarController extends Controller
+class FornecedorController extends Controller
 {
     public function gerenciarfornece()
     {

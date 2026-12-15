@@ -17,10 +17,10 @@
         </section>
         <section class="topbar-right">
             <p class="pills">
-                <span class="pill-green">Administrador</span>
+                <span class="pill-green">Rge</span>
                 <span class="pill-green">Ativo</span>
             </p>
-            <strong>&#128100; {{ Auth::user()->name ?? 'Administrador' }}</strong>
+            <strong>&#128100; {{ Auth::user()->name ?? 'Rge' }}</strong>
         </section>
     </header>
 

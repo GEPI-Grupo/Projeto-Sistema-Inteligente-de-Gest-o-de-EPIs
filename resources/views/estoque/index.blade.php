@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Controle de Estoque - Sistema de Gestão de EPIs</title>
 </head>
+
 <body>
 
     <header class="topbar">
@@ -38,7 +40,6 @@
             </section>
         @endif
 
-        
         <section class="kpi-grid">
             <article class="kpi-card">
                 <span class="kpi-icon">&#128230;</span>
@@ -65,7 +66,6 @@
             </article>
         </section>
 
-        
         <form action="{{ route('estoque.index') }}" method="GET" class="filter-row">
             <input type="text" name="busca" value="{{ request('busca') }}" placeholder="Pesquisar pelo nome ou ID...">
             <select name="situacao" onchange="this.form.submit()">
@@ -76,7 +76,6 @@
             </select>
         </form>
 
-        
         <section class="action-row">
             <button type="button" class="btn-verde-grande" onclick="abrirModal('modalSeletor')">
                 &#128230; + Registrar movimentação no Estoque
@@ -86,7 +85,6 @@
             </button>
         </section>
 
-    
         <section class="panel-card">
             <header class="panel-header">
                 <hgroup>
@@ -106,7 +104,7 @@
                         <th>Ações</th>
                     </tr>
                 </thead>
-                
+
                 <tbody>
                     @forelse ($estoques as $item)
                         <tr>
@@ -135,22 +133,14 @@
             </table>
         </section>
 
-        
         <section class="panel-card">
-            
             <header class="panel-header">
                 <h2>Histórico de movimentação em estoque</h2>
             </header>
 
             <table>
-                
-                
-                
                 <thead>
                     <tr>
-                        
-                        
-                        
                         <th>Data</th>
                         <th>Tipo de movimentação</th>
                         <th>Equipamento</th>
@@ -158,8 +148,6 @@
                     </tr>
                 </thead>
                 <tbody>
-                    
-                    
                     @forelse ($historico as $mov)
                         <tr>
                             <td>{{ \Carbon\Carbon::parse($mov->data_movimentacao)->format('d/m/Y') }}</td>
@@ -176,9 +164,8 @@
             </table>
         </section>
     </main>
-    
-    <
-        section id="modalSeletor" class="modal-overlay" onclick="fecharSeClicarFora(event, 'modalSeletor')">
+
+    <section id="modalSeletor" class="modal-overlay" onclick="fecharSeClicarFora(event, 'modalSeletor')">
         <article class="modal-seletor-box">
             <h3>Selecionar o tipo de movimentação</h3>
             <nav class="seletor-btns">
@@ -190,24 +177,19 @@
         </article>
     </section>
 
-
-
     <section id="modalEntrega" class="modal-overlay" onclick="fecharSeClicarFora(event, 'modalEntrega')">
         <article class="modal-form-box">
             <header class="modal-form-header">
                 <span>&#128666;</span>
                 <hgroup>
                     <h2>Registrar Entrega de EPI</h2>
-                    <
-                        p>Associe um EPI a um funcionário e registre a entrega</p>
+                    <p>Associe um EPI a um funcionário e registre a entrega</p>
                 </hgroup>
             </header>
-
 
             <form action="{{ route('estoque.movimentar') }}" method="POST" class="modal-two-cols">
                 @csrf
                 <input type="hidden" name="tipo_movimentacao" value="Entrega">
-
 
                 <fieldset class="cream-panel">
                     <section class="form-grid-2">
@@ -220,7 +202,7 @@
                                 @endforeach
                             </select>
                         </p>
-                        
+
                         <p class="field-box">
                             <label>EPIs</label>
                             <select name="idEpi" required onchange="atualizarResumoEpi('entrega', this)">
@@ -275,7 +257,7 @@
             </form>
         </article>
     </section>
-    <!--  -->
+
     <section id="modalDevolucao" class="modal-overlay" onclick="fecharSeClicarFora(event, 'modalDevolucao')">
         <article class="modal-form-box">
             <header class="modal-form-header">
@@ -344,16 +326,11 @@
         </article>
     </section>
 
-
-
-    
     <section id="modalAbastecimento" class="modal-overlay" onclick="fecharSeClicarFora(event, 'modalAbastecimento')">
         <article class="modal-form-box">
             <header class="modal-form-header">
                 <span>&#128230;</span>
                 <hgroup>
-                    
-                    
                     <h2>Registrar Abastecimento de EPI</h2>
                     <p>Adicione novas unidades ao saldo do almoxarifado</p>
                 </hgroup>
@@ -363,14 +340,14 @@
                 @csrf
                 <input type="hidden" name="tipo_movimentacao" value="Abastecimento">
 
-                <fieldset  class="cream-panel">
+                <fieldset class="cream-panel">
                     <section class="form-grid-2">
                         <p class="field-box">
                             <label>Responsável</label>
                             <select name="idUsuario" onchange="atualizarResumo('abast', this)">
                                 <option value="">Selecione...</option>
                                 @foreach ($funcionarios as $func)
-                                    <.  option value="{{ $func->id_usuario }}">{{ $func->nome }}</option>
+                                    <option value="{{ $func->id_usuario }}">{{ $func->nome }}</option>
                                 @endforeach
                             </select>
                         </p>
@@ -385,12 +362,10 @@
                         </p>
                     </section>
 
-
-
                     <section class="form-grid-2">
                         <p class="field-box">
                             <label>Data de Abastecimento</label>
-                            < input type="date" name="data_movimentacao" value="{{ date('Y-m-d') }}" required>
+                            <input type="date" name="data_movimentacao" value="{{ date('Y-m-d') }}" required>
                         </p>
                         <p class="field-box">
                             <label>Quantidade</label>
@@ -414,8 +389,6 @@
                         <textarea name="observacao" rows="3" placeholder="Número da nota fiscal ou lote..."></textarea>
                     </p>
 
-
-
                     <footer class="modal-footer-btns">
                         <button type="submit" class="btn-confirmar-modal">&#10003; REGISTRAR ABASTECIMENTO</button>
                         <button type="button" class="btn-cancelar-modal" onclick="fecharModal('modalAbastecimento')">&larr; CANCELAR</button>
@@ -432,9 +405,7 @@
             </form>
         </article>
     </section>
-    
-    
-    
+
     <section id="modalEditar" class="modal-overlay" onclick="fecharSeClicarFora(event, 'modalEditar')">
         <article class="modal-seletor-box">
             <h3>Editar Posição de Estoque</h3>
@@ -462,8 +433,7 @@
             </form>
         </article>
     </section>
-    
-    <!-- java -->
+
     <script>
         function abrirModal(id) {
             document.getElementById(id).style.display = 'flex';
@@ -504,5 +474,5 @@
     </script>
 
 </body>
+
 </html>
-    

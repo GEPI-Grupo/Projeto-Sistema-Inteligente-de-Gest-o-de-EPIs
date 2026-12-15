@@ -33,14 +33,14 @@ Route::get('/gerenciarfornece', [UsuarioController::class, 'gerenciarfornece'])-
 
 //rota EstoqueController
 Route::get('/estoque', [EstoqueController::class, 'index'])->name('estoque.index')->middleware('auth');
-Route::get('/estoque/movimentar', [EstoqueController::class, 'movimentar'])->name('estoque.movimentar')->middleware('auth');
+Route::post('/estoque/movimentar', [EstoqueController::class, 'movimentar'])->name('estoque.movimentar')->middleware('auth');
 Route::put('/estoque/{id}', [EstoqueController::class, 'update'])->name('estoque.update')->middleware('auth');
 Route::delete('/estoque/{id}', [EstoqueController::class, 'destroy'])->name('estoque.destroy')->middleware('auth');
 
-
-// Route::get('/admhome', function () {
-//     return view('adm.admhome');
-// })->middleware('auth')->name('admhome');
+//rota para voltar
+Route::get('/admhome', function () {
+    return view('adm.admhome');
+})->middleware('auth')->name('admhome');
 
 Route::get('/rgehome', function () {
     return view('rge.rgehome');

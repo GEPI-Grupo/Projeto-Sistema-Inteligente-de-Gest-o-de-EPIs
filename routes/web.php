@@ -1,11 +1,14 @@
 <?php
 
+use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CadastrarController;
+use App\Http\Controllers\EpiController;
 use App\Http\Controllers\UsuarioController;
 use App\Http\Controllers\GerenciarusuarioController;
 use App\Http\Controllers\EstoqueController;
-use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\FornecedorController; 
+
 
 
 
@@ -28,8 +31,8 @@ Route::post('/cadastrar/fornecedor', [CadastrarController::class, 'cadastrarForn
 Route::get('/usuarios', [UsuarioController::class, 'index'])->name('usuarios.index')->middleware('auth');
 Route::post('/usuarios', [UsuarioController::class, 'store'])->name('usuarios.store')->middleware('auth');
 Route::get('/gerenciarfun', [UsuarioController::class, 'gerenciarfun'])->name('gerenciarfun')->middleware('auth');
-Route::get('/gerenciarepi', [UsuarioController::class, 'gerenciarepi'])->name('gerenciarepi')->middleware('auth');
-Route::get('/gerenciarfornece', [UsuarioController::class, 'gerenciarfornece'])->name('gerenciarfornece')->middleware('auth');
+Route::get('/gerenciarepi', [EpiController::class, 'gerenciarepi'])->name('gerenciarepi')->middleware('auth');
+Route::get('/gerenciarfornece', [FornecedorController::class, 'gerenciarfornece'])->name('gerenciarfornece')->middleware('auth');
 
 //rota EstoqueController
 Route::get('/estoque', [EstoqueController::class, 'index'])->name('estoque.index')->middleware('auth');

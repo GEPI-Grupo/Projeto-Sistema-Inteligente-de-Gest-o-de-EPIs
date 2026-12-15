@@ -40,4 +40,4 @@ class movimentacao_estoque extends Model
     {
         return $this->belongsTo(Usuario::class, 'idUsuario', 'id_usuario');
     }
-}
+} 

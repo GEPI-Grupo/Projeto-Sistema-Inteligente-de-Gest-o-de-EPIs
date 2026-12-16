@@ -66,7 +66,7 @@ class UsuarioController extends Controller
 
     public function atualizarfun(Request $request, $id)
     {
-        
+
         $usuario = Usuario::where('id_usuario', $id)->firstOrFail();
 
         $dados = $request->validate([
@@ -80,11 +80,10 @@ class UsuarioController extends Controller
             'status'          => ['required', 'boolean'],
         ]);
 
-       
-        if ($request->filled('password')) {
-            $dados['password'] = Hash::make($request->password);
-        }
 
+        if ($request->filled('senha')) {
+            $dados['senha'] = Hash::make($request->senha);
+        }
         $usuario->update($dados);
 
         return redirect()->route('gerenciarfun')->with('sucesso', 'Funcionário atualizado com sucesso!');

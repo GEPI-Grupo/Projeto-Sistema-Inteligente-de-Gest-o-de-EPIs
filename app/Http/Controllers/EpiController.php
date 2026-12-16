@@ -16,7 +16,7 @@ class EpiController extends Controller
     {
 
         $epis = EPI::with('estoque')->orderByDesc('id_epi')->get();
-        return view('epi.gerenciarepi', compact('epis'));
+        return view('rge.gerenciarepi', compact('epis'));
     }
     
 

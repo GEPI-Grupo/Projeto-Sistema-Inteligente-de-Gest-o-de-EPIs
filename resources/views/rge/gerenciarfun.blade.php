@@ -104,7 +104,7 @@
                 <div>
                     <label for="password">Senha de Acesso:</label>
                     <br>
-                    <input type="password" id="password" name="password" required>
+                    <input type="password" id="senha" name="senha" required>
                 </div>
                 <div>
                     <label for="status">Status:</label><br>
@@ -148,7 +148,7 @@
                 <div>
                     <label for="edit_cpf">CPF:</label>
                     <br>
-                    <input type="text" id="edit_cpf" name="cpf" maxlength="14" required>
+                    <input type="text" id="edit_cpf" name="cpf" maxlength="11" required>
                 </div>
 
                 <div>

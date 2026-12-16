@@ -49,7 +49,8 @@
                                             Inativo
                                         <?php } ?>
                                     </td>
-                                    <td> <a href='#'>Editar</a> | <a href='#'>Desativar</a> </td>
+                                    <td> <button type="button" onclick="document.getElementById('modaleditarfun').showModal()"> | 
+                                        <a href='#'>Desativar</a> </td>
                                 </tr>
                             <?php } ?>
                         <?php } ?>

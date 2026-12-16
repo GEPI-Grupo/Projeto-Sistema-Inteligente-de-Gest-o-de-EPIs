@@ -57,4 +57,40 @@ class EpiController extends Controller
         return redirect()->back()->with('sucesso', 'EPI cadastrado com sucesso!');
     }
 
+    public function atualizarepi(Request $request, $id)
+    {
+        $request->validate([
+            'nome_epi'              => 'required|string|max:100',
+            'descricao'             => 'required|string|max:300',
+            'vida_util'             => 'required|string|max:100',
+            'data_fabricacao'       => 'required|date',
+            'quantidade_disponivel' => 'required|integer|min:0',
+            'quantidade_minima'     => 'nullable|integer|min:0',
+            'localizacao'           => 'nullable|string|max:100',
+        ]);
+
+        DB::update(
+            "UPDATE epi SET nome = ?, descricao = ?, vida_util = ?, data_fabricacao = ? WHERE id_epi = ?",
+            [
+                $request->input('nome_epi'),
+                $request->input('descricao'),
+                $request->input('vida_util'),
+                $request->input('data_fabricacao'),
+                $id
+            ]
+        );
+
+        DB::update(
+            "UPDATE estoque SET quantidade_disponivel = ?, quantidade_minima = ?, localizacao = ? WHERE idEpi = ?",
+            [
+                $request->input('quantidade_disponivel'),
+                $request->input('quantidade_minima') ?? 1,
+                $request->input('localizacao'),
+                $id
+            ]
+        );
+
+        return redirect()->route('gerenciarepi')->with('sucesso', 'EPI atualizado com sucesso!');
+    }
+
 }

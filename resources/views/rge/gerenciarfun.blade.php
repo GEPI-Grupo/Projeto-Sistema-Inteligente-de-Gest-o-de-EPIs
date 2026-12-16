@@ -52,18 +52,19 @@
                         <td>
                             <button type="button" onclick="abrirModalEditar(this)"
                                 data-url="<?= route('atualizarfun', $usuario->id_usuario) ?>"
-                                data-nome="<?= htmlspecialchars($usuario->nome) ?>"
-                                data-nascimento="<?= htmlspecialchars($usuario->data_nascimento) ?>"
-                                data-email="<?= htmlspecialchars($usuario->email) ?>"
-                                data-cpf="<?= htmlspecialchars($usuario->cpf) ?>"
-                                data-setor="<?= htmlspecialchars($usuario->setor) ?>"
-                                data-cargo="<?= htmlspecialchars($usuario->cargo) ?>"
-                                data-tipo="<?= htmlspecialchars($usuario->tipo_usuario) ?>"
-                                data-status="<?= htmlspecialchars($usuario->status) ?>">
+                                data-nome="<?= ($usuario->nome) ?>"
+                                data-nascimento="<?= ($usuario->data_nascimento) ?>"
+                                data-email="<?= ($usuario->email) ?>"
+                                data-cpf="<?= ($usuario->cpf) ?>"
+                                data-setor="<?= ($usuario->setor) ?>"
+                                data-cargo="<?= ($usuario->cargo) ?>"
+                                data-tipo="<?= ($usuario->tipo_usuario) ?>"
+                                data-status="<?= ($usuario->status) ?>">
                                 Editar funcionario
                             </button>
                             |
-                            <form action="<?= route('usuarios.status', $usuario->id_usuario) ?>" method="POST">
+                            <form action="<?= route('editarfun', $usuario->id_usuario) ?>" method="POST"
+                                style="display:inline;">
                                 @csrf
                                 @method('PATCH')
                                 <button type="submit">

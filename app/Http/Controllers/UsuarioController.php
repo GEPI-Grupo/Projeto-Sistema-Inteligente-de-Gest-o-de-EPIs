@@ -45,7 +45,7 @@ class UsuarioController extends Controller
             'data_nascimento' => ['required', 'date'],
             'email' => ['required', 'email', 'unique:usuario,email'],
             'cpf' => ['required', 'string', 'size:11', 'unique:usuario,cpf'],
-            'senha' => ['required', 'min:6'],
+            'senha' => ['required', 'min:6', 'max:150'],
             'tipo_usuario' => ['required', 'in:adm,funcionario,rge'],
             'cargo'           => ['nullable', 'string', 'max:100'],
             'setor'           => ['nullable', 'string', 'max:100'],

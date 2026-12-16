@@ -15,7 +15,8 @@ class UsuarioController extends Controller
     {
         $usuarios = Usuario::orderByDesc('id_usuario')->get();
 
-        return view('usuarios.index', compact('usuarios'));
+        // return view('usuarios.index', compact('usuarios'));
+        return redirect()->back()->with('sucesso', 'Usuário cadastrado com sucesso!');
     }
 
     public function gerenciarfun()

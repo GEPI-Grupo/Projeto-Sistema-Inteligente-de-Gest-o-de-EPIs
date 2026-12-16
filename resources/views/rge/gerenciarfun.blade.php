@@ -49,7 +49,7 @@
                                             Inativo
                                         <?php } ?>
                                     </td>
-                                    <td> <button type="button" onclick="document.getElementById('modaleditarfun').showModal()"> | 
+                                    <td> <button type="button" onclick="document.getElementById('modaleditarfun').showModal()">Editar funcionario </button> | 
                                         <a href='#'>Desativar</a> </td>
                                 </tr>
                             <?php } ?>

@@ -12,94 +12,120 @@
     <section class="historico">
         <div>
             <?php if (session('sucesso')) { ?>
-                <p><?= htmlspecialchars(session('sucesso')) ?></p>
+            <p><?= htmlspecialchars(session('sucesso')) ?></p>
             <?php } ?>
 
             <?php if ($usuarios->count() > 0) { ?>
-                <table border="2">
-                    <thead>
-                        <h1>Historico</h1>
-                        <tr>
-                            <th>Nome</th>
-                            <th>Data Nascimento</th>
-                            <th>E-mail</th>
-                            <th>CPF</th>
-                            <th>Setor</th>
-                            <th>Cargo</th>
-                            <th>Perfil</th>
-                            <th>Status</th>
-                            <th>Ações</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <?php foreach ($usuarios as $usuario) { ?>
-                            <?php if ($usuario->tipo_usuario == 'funcionario') { ?>
-                                <tr>
-                                    <td><?= $usuario->nome ?></td>
-                                    <td><?= $usuario->data_nascimento ?></td>
-                                    <td><?= $usuario->email ?></td>
-                                    <td><?= $usuario->cpf ?></td>
-                                    <td><?= $usuario->setor ?></td>
-                                    <td><?= $usuario->cargo ?></td>
-                                    <td><?= $usuario->tipo_usuario ?></td>
-                                    <td>
-                                        <?php if ($usuario->status == 1) { ?>
-                                            Ativo
-                                        <?php } else { ?>
-                                            Inativo
-                                        <?php } ?>
-                                    </td>
-                                    <td> <button type="button" onclick="document.getElementById('modaleditarfun').showModal()">Editar funcionario </button> | 
-                                        <a href='#'>Desativar</a> </td>
-                                </tr>
+            <table border="2">
+                <thead>
+                    <h1>Historico</h1>
+                    <tr>
+                        <th>Nome</th>
+                        <th>Data Nascimento</th>
+                        <th>E-mail</th>
+                        <th>CPF</th>
+                        <th>Setor</th>
+                        <th>Cargo</th>
+                        <th>Perfil</th>
+                        <th>Status</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php foreach ($usuarios as $usuario) { ?>
+                    <?php if ($usuario->tipo_usuario == 'funcionario') { ?>
+                    <tr>
+                        <td><?= $usuario->nome ?></td>
+                        <td><?= $usuario->data_nascimento ?></td>
+                        <td><?= $usuario->email ?></td>
+                        <td><?= $usuario->cpf ?></td>
+                        <td><?= $usuario->setor ?></td>
+                        <td><?= $usuario->cargo ?></td>
+                        <td><?= $usuario->tipo_usuario ?></td>
+                        <td>
+                            <?php if ($usuario->status == 1) { ?>
+                            Ativo
+                            <?php } else { ?>
+                            Inativo
                             <?php } ?>
-                        <?php } ?>
-                    </tbody>
-                </table>
+                        </td>
+                        <td>
+                            <button type="button" onclick="abrirModalEditar(this)"
+                                data-url="<?= route('atualizarfun', $usuario->id_usuario) ?>"
+                                data-nome="<?= htmlspecialchars($usuario->nome) ?>"
+                                data-nascimento="<?= htmlspecialchars($usuario->data_nascimento) ?>"
+                                data-email="<?= htmlspecialchars($usuario->email) ?>"
+                                data-cpf="<?= htmlspecialchars($usuario->cpf) ?>"
+                                data-setor="<?= htmlspecialchars($usuario->setor) ?>"
+                                data-cargo="<?= htmlspecialchars($usuario->cargo) ?>"
+                                data-tipo="<?= htmlspecialchars($usuario->tipo_usuario) ?>"
+                                data-status="<?= htmlspecialchars($usuario->status) ?>">
+                                Editar funcionario
+                            </button>
+                            |
+                            <form action="<?= route('usuarios.status', $usuario->id_usuario) ?>" method="POST">
+                                @csrf
+                                @method('PATCH')
+                                <button type="submit">
+                                    <?php if ($usuario->status == 1) { ?>
+                                    Desativar
+                                    <?php } else { ?>
+                                    Ativar
+                                    <?php } ?>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    <?php } ?>
+                    <?php } ?>
+                </tbody>
+            </table>
             <?php } else { ?>
-                <p>Nenhum usuário cadastrado.</p>
+            <p>Nenhum usuário cadastrado.</p>
             <?php } ?>
             <button type="button" onclick="document.getElementById('modalcadastrarfun').showModal()">
-    Cadastrar novo funcionário
-</button>
+                Cadastrar novo funcionário
+            </button>
         </div>
 
         <dialog id="modalcadastrarfun">
             <div>
                 <h2>Cadastrar Novo Funcionário</h2>
-               <button type="button" onclick="document.getElementById('modalcadastrarfun').close()">X</button>
+                <button type="button" onclick="document.getElementById('modalcadastrarfun').close()">X</button>
             </div>
             <form action="{{ route('usuarios.store') }}" method="POST">
                 @csrf
                 <div>
                     <label for="nome">Nome Completo:</label>
                     <br>
-                    <input type="text" id="nome" name="nome" value="<?= htmlspecialchars(old('nome')) ?>" required>
+                    <input type="text" id="nome" name="nome" value="<?= old('nome') ?>" required>
                 </div>
                 <div>
                     <label for="data_nascimento">Data de Nascimento:</label>
                     <br>
-                    <input type="date" id="data_nascimento" name="data_nascimento" value="<?= htmlspecialchars(old('data_nascimento')) ?>" required>
+                    <input type="date" id="data_nascimento" name="data_nascimento"
+                        value="<?= old('data_nascimento') ?>" required>
                 </div>
                 <div>
                     <label for="email">E-mail:</label>
                     <br>
-                    <input type="email" id="email" name="email" value="<?= htmlspecialchars(old('email')) ?>" required>
+                    <input type="email" id="email" name="email" value="<?= old('email') ?>" required>
                 </div>
                 <div>
                     <label for="cpf">CPF:</label>
                     <br>
-                    <input type="text" id="cpf" name="cpf" maxlength="14" value="<?= htmlspecialchars(old('cpf')) ?>" required>
+                    <input type="text" id="cpf" name="cpf" maxlength="14" value="<?= old('cpf') ?>"
+                        required>
                 </div>
                 <div>
                     <label for="setor">Setor:</label>
                     <br>
-                    <input type="text" id="setor" name="setor" value="<?= htmlspecialchars(old('setor')) ?>" required>
+                    <input type="text" id="setor" name="setor" value="<?= old('setor') ?>" required>
                 </div>
                 <div>
                     <label for="cargo">Cargo:</label>
                     <br>
-                    <input type="text" id="cargo" name="cargo" value="<?= htmlspecialchars(old('cargo')) ?>" required>
+                    <input type="text" id="cargo" name="cargo" value="<?= old('cargo') ?>" required>
                 </div>
                 <input type="hidden" name="tipo_usuario" value="funcionario">
                 <div>
@@ -116,7 +142,8 @@
                 </div>
                 <br>
                 <div>
-                    <button type="button" onclick="document.getElementById('modalcadastrarfun').close()">Cancelar</button>
+                    <button type="button"
+                        onclick="document.getElementById('modalcadastrarfun').close()">Cancelar</button>
                     <button type="submit">Salvar Funcionário</button>
                 </div>
             </form>
@@ -127,10 +154,10 @@
                 <h2>Editar Funcionário</h2>
                 <button type="button" onclick="document.getElementById('modaleditarfun').close()">X</button>
             </div>
-            <form id="formEditarFuncionario" action="" method="POST"> 
-                @csrf @method('PUT') 
+            <form id="formEditarFuncionario" action="" method="POST">
+                @csrf @method('PUT')
                 <div>
-                <label for="edit_nome">Nome Completo:</label>
+                    <label for="edit_nome">Nome Completo:</label>
                     <br>
                     <input type="text" id="edit_nome" name="nome" required>
                 </div>
@@ -175,7 +202,7 @@
                     <label for="edit_password">Nova Senha:</label>
 
                     <br>
-                    <input type="password" id="edit_password" name="password">
+                    <input type="password" id="edit_password" name="senha">
                 </div>
                 <div>
                     <label for="edit_status">Status:</label>
@@ -187,7 +214,8 @@
                 </div>
                 <br>
                 <div>
-                    <button type="button" onclick="document.getElementById('modaleditarfun').close()">Cancelar </button>
+                    <button type="button" onclick="document.getElementById('modaleditarfun').close()">Cancelar
+                    </button>
 
                     <button type="submit">Salvar Alterações</button>
                 </div>
@@ -223,4 +251,5 @@
             }
         </script>
 </body>
+
 </html>

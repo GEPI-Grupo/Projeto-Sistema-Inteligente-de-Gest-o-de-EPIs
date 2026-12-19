@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id('id_epi');
             //colunas tabela
             $table->string('nome', 100);
+            $table->string('ca', 20)->nullable();
             $table->string('descricao', 300);
             $table->string('vida_util', 100);
             $table->dateTime('data_fabricacao');

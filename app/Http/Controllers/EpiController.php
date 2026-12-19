@@ -18,7 +18,7 @@ class EpiController extends Controller
         $epis = EPI::with('estoque')->orderByDesc('id_epi')->get();
         return view('rge.gerenciarepi', compact('epis'));
     }
-    
+
 
     public function cadastrarEpi(Request $request)
     {
@@ -59,38 +59,36 @@ class EpiController extends Controller
 
     public function atualizarepi(Request $request, $id)
     {
-        $request->validate([
-            'nome_epi'              => 'required|string|max:100',
-            'descricao'             => 'required|string|max:300',
-            'vida_util'             => 'required|string|max:100',
-            'data_fabricacao'       => 'required|date',
-            'quantidade_disponivel' => 'required|integer|min:0',
-            'quantidade_minima'     => 'nullable|integer|min:0',
-            'localizacao'           => 'nullable|string|max:100',
+        $epi = Epi::where('id_epi', $id)->firstOrFail();
+
+        $dados = $request->validate([
+            'nome_epi'              => ['required', 'string', 'max:100'],
+            'descricao'             => ['required', 'string', 'max:300'],
+            'vida_util'             => ['required', 'string', 'max:100'],
+            'data_fabricacao'       => ['required', 'date'],
+            'quantidade_disponivel' => ['required', 'integer', 'min:0'],
+            'quantidade_minima'     => ['nullable', 'integer', 'min:0'],
+            'localizacao'           => ['nullable', 'string', 'max:100'],
         ]);
 
-        DB::update(
-            "UPDATE epi SET nome = ?, descricao = ?, vida_util = ?, data_fabricacao = ? WHERE id_epi = ?",
-            [
-                $request->input('nome_epi'),
-                $request->input('descricao'),
-                $request->input('vida_util'),
-                $request->input('data_fabricacao'),
-                $id
-            ]
-        );
+        $epi->update([
+            'nome'            => $dados['nome_epi'],
+            'descricao'       => $dados['descricao'],
+            'vida_util'       => $dados['vida_util'],
+            'data_fabricacao' => $dados['data_fabricacao'],
+        ]);
 
-        DB::update(
-            "UPDATE estoque SET quantidade_disponivel = ?, quantidade_minima = ?, localizacao = ? WHERE idEpi = ?",
+        Estoque::updateOrCreate(
+            ['idEpi' => $epi->id_epi],
             [
-                $request->input('quantidade_disponivel'),
-                $request->input('quantidade_minima') ?? 1,
-                $request->input('localizacao'),
-                $id
+                'quantidade_disponivel' => $dados['quantidade_disponivel'],
+                'quantidade_minima'     => $dados['quantidade_minima'] ?? 1,
+                'localizacao'           => $dados['localizacao'],
             ]
         );
 
         return redirect()->route('gerenciarepi')->with('sucesso', 'EPI atualizado com sucesso!');
     }
 
+    function 
 }

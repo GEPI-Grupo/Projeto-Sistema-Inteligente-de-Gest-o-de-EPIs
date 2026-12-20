@@ -15,7 +15,7 @@ class EpiController extends Controller
     public function gerenciarepi()
     {
 
-        $epis = EPI::with('estoque')->orderByDesc('id_epi')->get();
+        $epis = Epi::with('estoque')->orderByDesc('id_epi')->get();
         return view('rge.gerenciarepi', compact('epis'));
     }
 
@@ -24,6 +24,7 @@ class EpiController extends Controller
     {
         $request->validate([
             'nome_epi'              => 'required|string|max:100',
+            'ca'                    => 'nullable|string|max:20',
             'descricao'             => 'required|string|max:300',
             'vida_util'             => 'required|string|max:100',
             'data_fabricacao'       => 'required|date',
@@ -33,6 +34,7 @@ class EpiController extends Controller
         ]);
 
         $nome = $request->input('nome_epi');
+        $ca = $request->input('ca');
         $descricao = $request->input('descricao');
         $vida_util = $request->input('vida_util');
         $data_fabricacao  = $request->input('data_fabricacao');
@@ -41,9 +43,9 @@ class EpiController extends Controller
         $localizacao = $request->input('localizacao');
 
         DB::insert(
-            "INSERT INTO epi (nome, descricao, vida_util, data_fabricacao) 
-             VALUES (?, ?, ?, ?)",
-            [$nome, $descricao, $vida_util, $data_fabricacao]
+            "INSERT INTO epi (nome, ca, descricao, vida_util, data_fabricacao) 
+             VALUES (?, ?, ?, ?, ?)",
+            [$nome, $ca, $descricao, $vida_util, $data_fabricacao]
         );
 
         $idEpi = DB::getPdo()->lastInsertId();
@@ -63,6 +65,7 @@ class EpiController extends Controller
 
         $dados = $request->validate([
             'nome_epi'              => ['required', 'string', 'max:100'],
+            'ca'                    => ['nullable', 'string', 'max:20'],
             'descricao'             => ['required', 'string', 'max:300'],
             'vida_util'             => ['required', 'string', 'max:100'],
             'data_fabricacao'       => ['required', 'date'],
@@ -73,6 +76,7 @@ class EpiController extends Controller
 
         $epi->update([
             'nome'            => $dados['nome_epi'],
+            'ca'              => $dados['ca'],
             'descricao'       => $dados['descricao'],
             'vida_util'       => $dados['vida_util'],
             'data_fabricacao' => $dados['data_fabricacao'],
@@ -83,12 +87,22 @@ class EpiController extends Controller
             [
                 'quantidade_disponivel' => $dados['quantidade_disponivel'],
                 'quantidade_minima'     => $dados['quantidade_minima'] ?? 1,
-                'localizacao'           => $dados['localizacao'],
+                'localizacao'           => $dados['localizacao'] ?? null,
             ]
         );
 
         return redirect()->route('gerenciarepi')->with('sucesso', 'EPI atualizado com sucesso!');
     }
 
-    function 
+    function excluirepi($id)
+    {
+        $epi = Epi::where('id_epi', $id)->firstOrFail();
+        
+        DB::transaction(function () use ($epi) {
+            Estoque::where('idEpi', $epi->id_epi)->delete();
+            $epi->delete();
+        });
+
+        return redirect()->route('gerenciarepi')->with('sucesso', 'EPI excluído com sucesso!');
+    }
 }

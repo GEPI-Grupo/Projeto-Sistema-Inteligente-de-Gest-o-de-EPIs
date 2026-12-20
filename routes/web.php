@@ -24,7 +24,7 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout')->middl
 // rota para cadastrar.php
 Route::get('/cadastrar', [CadastrarController::class, 'ShowCadastrar'])->name('cadastro');
 Route::post('/cadastrar/usuario', [CadastrarController::class, 'docadastrar'])->name('cadastrar-usuario');
-Route::post('/cadastrar/epi', [CadastrarController::class, 'cadastrarEpi'])->name('cadastrar-epi');
+Route::post('/cadastrar/epi', [EpiController::class, 'cadastrarEpi'])->name('cadastrar-epi');
 Route::post('/cadastrar/fornecedor', [CadastrarController::class, 'cadastrarFornecedor'])->name('cadastrar-fornecedor');
 
 //rota gerenciar usuarios

@@ -15,7 +15,7 @@ class EpiController extends Controller
     public function gerenciarepi()
     {
 
-        $epis = Epi::with('estoque')->orderByDesc('id_epi')->get();
+        $epis = Epi::with('estoques')->orderByDesc('id_epi')->get();
         return view('rge.gerenciarepi', compact('epis'));
     }
 

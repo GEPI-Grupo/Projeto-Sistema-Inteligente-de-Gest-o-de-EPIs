@@ -91,7 +91,7 @@ class EpiController extends Controller
             ]
         );
 
-        return redirect()->route('atualizarepi', ['id' => $epi->id_epi])->with('sucesso', 'EPI atualizado com sucesso!');
+        return redirect()->route('gerenciarepi', ['id' => $epi->id_epi])->with('sucesso', 'EPI atualizado com sucesso!');
     }
 
     function excluirepi($id)
@@ -103,6 +103,6 @@ class EpiController extends Controller
             $epi->delete();
         });
 
-        return redirect()->route('excluirepi')->with('sucesso', 'EPI excluído com sucesso!');
+        return redirect()->route('gerenciarepi')->with('sucesso', 'EPI excluído com sucesso!');
     }
 }

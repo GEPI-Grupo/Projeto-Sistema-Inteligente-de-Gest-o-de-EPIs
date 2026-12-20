@@ -36,9 +36,14 @@ Route::get('/gerenciarfornece', [FornecedorController::class, 'gerenciarfornece'
 
 //Rota para atualizar
 Route::put('/usuarios/{id}',[UsuarioController::class, 'atualizarfun'])->name('atualizarfun')->middleware('auth');
+Route::put('/epis/{id}', [EpiController::class, 'atualizarepi'])->name('atualizarepi')->middleware('auth');
 
 //Rota para editar
 Route::patch('/usuarios/{id}/status', [UsuarioController::class, 'editarfun'])->name('editarfun')->middleware('auth');
+
+//Rota para excluir
+Route::delete('/epis/{id}', [EpiController::class, 'excluirepi'])->name('excluirepi')->middleware('auth');
+
 
 //rota EstoqueController
 Route::get('/estoque', [EstoqueController::class, 'index'])->name('estoque.index')->middleware('auth');

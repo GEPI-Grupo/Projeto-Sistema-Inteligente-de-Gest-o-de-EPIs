@@ -11,58 +11,63 @@
     <section class="historico">
         <div>
             <?php if (session('sucesso')) { ?>
-                <p><?= htmlspecialchars(session('sucesso')) ?></p>
+            <p><?= htmlspecialchars(session('sucesso')) ?></p>
             <?php } ?>
 
             <?php if ($epis->count() > 0) { ?>
-                <h2>Equipamentos cadastrados</h2>
+            <h2>Equipamentos cadastrados</h2>
 
-                <?php foreach ($epis as $epi) { ?>
-                    <article class="epis">
-                        <div>
-                            <h3><?= htmlspecialchars($epi->nome) ?></h3>
-                            <p>CA: <?= htmlspecialchars($epi->ca ?? '—') ?></p>
+            <?php foreach ($epis as $epi) { ?>
+            <article class="epis">
+                <div>
+                    <h3><?= htmlspecialchars($epi->nome) ?></h3>
+                    <p>CA: <?= htmlspecialchars($epi->ca ?? '—') ?></p>
 
-                            <button type="button" onclick="document.getElementById('modalEditar-<?= $epi->id_epi ?>').showModal()">
-                                editar
-                            </button>
-                            <button type="button" onclick="document.getElementById('modalConsultar-<?= $epi->id_epi ?>').showModal()">
-                                consultar
-                            </button>
-                            <button type="button" onclick="document.getElementById('modalExcluir-<?= $epi->id_epi ?>').showModal()">
-                                excluir
-                            </button>
-                        </div>
-                    </article>
+                    <button type="button"
+                        onclick="document.getElementById('modalEditar-<?= $epi->id_epi ?>').showModal()">
+                        editar
+                    </button>
+                    <button type="button"
+                        onclick="document.getElementById('modalConsultar-<?= $epi->id_epi ?>').showModal()">
+                        consultar
+                    </button>
+                    <form action="{{ route('excluirepi', $epi->id_epi) }}" method="POST"
+                        onsubmit="return confirm('Tem certeza que deseja excluir o EPI <?= htmlspecialchars($epi->nome, ENT_QUOTES) ?>?');">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="btn-excluir">Excluir</button>
+                    </form>
+                </div>
+            </article>
 
-                    <dialog id="modalConsultar-<?= $epi->id_epi ?>" class="modalconsultar">
-                        <button type="button" onclick="document.getElementById('modalConsultar-<?= $epi->id_epi ?>').close()">
-                            voltar
-                        </button>
-                        <h2>Consultar EPI</h2>
+            <dialog id="modalConsultar-<?= $epi->id_epi ?>" class="modalconsultar">
+                <button type="button" onclick="document.getElementById('modalConsultar-<?= $epi->id_epi ?>').close()">
+                    voltar
+                </button>
+                <h2>Consultar EPI</h2>
 
-                        <h4>Nome</h4>
-                        <p><?= htmlspecialchars($epi->nome) ?></p>
+                <h4>Nome</h4>
+                <p><?= htmlspecialchars($epi->nome) ?></p>
 
-                        <h4>CA</h4>
-                        <p><?= htmlspecialchars($epi->ca ?? '—') ?></p>
+                <h4>CA</h4>
+                <p><?= htmlspecialchars($epi->ca ?? '—') ?></p>
 
-                        <h4>Descrição</h4>
-                        <p><?= htmlspecialchars($epi->descricao) ?></p>
+                <h4>Descrição</h4>
+                <p><?= htmlspecialchars($epi->descricao) ?></p>
 
-                        <h4>Vida Útil</h4>
-                        <p><?= htmlspecialchars($epi->vida_util) ?></p>
+                <h4>Vida Útil</h4>
+                <p><?= htmlspecialchars($epi->vida_util) ?></p>
 
-                        <h4>Data de Fabricação</h4>
-                        <p><?= htmlspecialchars($epi->data_fabricacao) ?></p>
+                <h4>Data de Fabricação</h4>
+                <p><?= htmlspecialchars($epi->data_fabricacao) ?></p>
 
-                        <h4>Quantidade Disponível</h4>
-                        <p><?= htmlspecialchars($epi->estoque?->quantidade_disponivel ?? 0) ?></p>
-                    </dialog>
-                <?php } ?>
+                <h4>Quantidade Disponível</h4>
+                <p><?= htmlspecialchars($epi->estoque?->quantidade_disponivel ?? 0) ?></p>
+            </dialog>
+            <?php } ?>
 
             <?php } else { ?>
-                <p>Nenhum EPI cadastrado.</p>
+            <p>Nenhum EPI cadastrado.</p>
             <?php } ?>
         </div>
 
@@ -120,7 +125,8 @@
                     <br><br>
 
                     <button type="submit">Cadastrar EPI</button>
-                    <button type="button" onclick="document.getElementById('modalCadastroEpi').close()">Cancelar</button>
+                    <button type="button"
+                        onclick="document.getElementById('modalCadastroEpi').close()">Cancelar</button>
                 </form>
             </div>
         </dialog>

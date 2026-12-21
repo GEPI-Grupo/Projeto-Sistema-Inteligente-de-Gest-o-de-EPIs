@@ -168,18 +168,18 @@
 
                 <label for="quantidade_disponivel_<?= $epi->id_epi ?>">Quantidade Disponível</label>
                 <input type="number" id="quantidade_disponivel_<?= $epi->id_epi ?>" name="quantidade_disponivel"
-                    min="0" value="<?= htmlspecialchars($epi->estoques?->quantidade_disponivel ?? 0) ?>"
+                    min="0" value="<?= htmlspecialchars($epi->estoques?->first()?->quantidade_disponivel ?? 0) ?>"
                     required>
                 <br><br>
 
                 <label for="quantidade_minima_<?= $epi->id_epi ?>">Quantidade Mínima</label>
                 <input type="number" id="quantidade_minima_<?= $epi->id_epi ?>" name="quantidade_minima"
-                    min="0" value="<?= htmlspecialchars($epi->estoques?->quantidade_minima ?? 1) ?>">
+                    min="0" value="<?= htmlspecialchars($epi->estoques?->first()?->quantidade_minima ?? 1) ?>">
                 <br><br>
 
                 <label for="localizacao_<?= $epi->id_epi ?>">Localização</label>
                 <input type="text" id="localizacao_<?= $epi->id_epi ?>" name="localizacao" maxlength="100"
-                    value="<?= htmlspecialchars($epi->estoques?->localizacao ?? '') ?>" required>
+                    value="<?= htmlspecialchars($epi->estoques?->first()?->localizacao ?? '') ?>" required>
                 <br><br>
 
                 <button type="submit">Salvar Alterações</button>

@@ -71,7 +71,7 @@ class EpiController extends Controller
             'data_fabricacao'       => ['required', 'date'],
             'quantidade_disponivel' => ['required', 'integer', 'min:0'],
             'quantidade_minima'     => ['nullable', 'integer', 'min:0'],
-            'localizacao'           => ['nullable', 'string', 'max:100'],
+            'localizacao'           => ['required', 'string', 'max:100'],
         ]);
 
         $epi->update([

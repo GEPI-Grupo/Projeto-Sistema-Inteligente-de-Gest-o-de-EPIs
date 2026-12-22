@@ -26,7 +26,7 @@ class FornecedorController extends Controller
             ->orderBy('id_fornecedor', 'desc')
             ->get();
 
-        return view('fornecedores.gerenciarfornece', compact('fornecedores', 'busca'));
+        return view('rge.gerenciarfor', compact('fornecedores', 'busca'));
     }
 
     function cadastrarFornecedor(Request $request)

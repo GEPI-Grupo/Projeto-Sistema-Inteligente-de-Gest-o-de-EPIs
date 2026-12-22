@@ -22,7 +22,7 @@
                 <button type="submit">Pesquisar</button>
 
                 @if (request('busca'))
-                    <a href="{{ route('gerenciarfor') }}">Limpar</a>
+                    <a href="{{ route('gerenciarfornece') }}">Limpar</a>
                 @endif
             </form>
         </div>
@@ -52,13 +52,10 @@
                     voltar
                 </button>
                 <h3><?= htmlspecialchars($fornecedor->nome_fornecedor) ?></h3>
-                <br>
-                <br>
+                <br>>
                 <p><strong>CNPJ:</strong> <?= htmlspecialchars($fornecedor->cnpj) ?></p>
                 <br>
-                <br>
                 <p><strong>E-mail:</strong> <?= htmlspecialchars($fornecedor->email) ?></p>
-                <br>
                 <br>
                 <p><strong>Telefone:</strong> <?= htmlspecialchars($fornecedor->telefone) ?></p>
             </dialog>

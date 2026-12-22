@@ -13,9 +13,6 @@
             <?php if (session('sucesso')) { ?>
             <p><?= htmlspecialchars(session('sucesso')) ?></p>
             <?php } ?>
-
-            <?php if ($epis->count() > 0) { ?>
-
             <form action="{{ route('gerenciarepi') }}" method="GET" class="barra-pesquisa">
                 <input type="text" name="busca" placeholder="Buscar por nome ou CA  ..."
                     value="{{ request('busca') }}">
@@ -25,6 +22,9 @@
                     <a href="{{ route('gerenciarepi') }}">Limpar</a>
                 @endif
             </form>
+            <?php if ($epis->count() > 0) { ?>
+
+
 
 
             <h2>Equipamentos cadastrados</h2>

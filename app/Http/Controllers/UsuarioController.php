@@ -13,7 +13,7 @@ class UsuarioController extends Controller
 {
 
 
-    public function gerenciarfun()
+    public function gerenciarfun(Request $request)
     {
         $busca = $request->input('busca');
 

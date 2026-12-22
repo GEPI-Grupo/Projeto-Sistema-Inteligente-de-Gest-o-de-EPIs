@@ -11,31 +11,21 @@ use App\Models\Fornecedor;
 
 class UsuarioController extends Controller
 {
-    public function index()
-    {
-        $usuarios = Usuario::orderByDesc('id_usuario')->get();
 
-        // return view('usuarios.index', compact('usuarios'));
-        return redirect()->back()->with('sucesso', 'Usuário cadastrado com sucesso!');
-    }
 
     public function gerenciarfun()
     {
+        $busca = $request->input('busca');
 
-        // $dados = $request->validate([
-        //     'nome'            => ['required', 'string', 'max:100'],
-        //     'data_nascimento' => ['required', 'date'],
-        //     'email'           => ['required', 'email', 'max:150', 'unique:usuario,email,' . $id . ',id_usuario'],
-        //     'cpf'             => ['required', 'string', 'size:11', 'unique:usuario,cpf,' . $id . ',id_usuario'],
-        //     'senha'           => ['nullable', 'string', 'min:6', 'max:150'],
-        //     'tipo_usuario'    => ['required', 'in:adm,funcionario,rge'],
-        //     'cargo'           => ['nullable', 'string', 'max:100'],
-        //     'setor'           => ['nullable', 'string', 'max:100'],
-        //     'status'          => ['required', 'boolean'],
-        // ]);
+        $usuarios = Usuario::when($busca, function ($query, $busca) {
+            $query->where('nome', 'like', "%{$busca}%")
+                ->orWhere('cpf', 'like', "%{$busca}%")
+                ->orWhere('email', 'like', "%{$busca}%");
+        })
+            ->orderBy('id_usuario', 'desc')
+            ->get();
 
-        $usuarios = Usuario::orderByDesc('id_usuario')->get();
-        return view('rge.gerenciarfun', compact('usuarios'));
+        return view('rge.gerenciarfun', compact('usuarios', 'busca'));
     }
 
     public function store(Request $request)

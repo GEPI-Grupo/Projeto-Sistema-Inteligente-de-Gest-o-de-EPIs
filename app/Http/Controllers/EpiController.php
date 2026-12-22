@@ -12,11 +12,19 @@ use App\Models\Estoque;
 
 class EpiController extends Controller
 {
-    public function gerenciarepi()
+    public function gerenciarepi(Request $request)
     {
+       $busca = $request->input('busca');
 
-        $epis = Epi::with('estoques')->orderByDesc('id_epi')->get();
-        return view('rge.gerenciarepi', compact('epis'));
+       $epis = Epi::with('estoques')
+        ->when($busca, function ($query, $busca) {
+            $query->where('nome', 'like', "%{$busca}%")
+                  ->orWhere('ca', 'like', "%{$busca}%");
+        })
+        ->orderBy('id_epi', 'desc')
+        ->get();
+
+        return view('rge.gerenciarepi', compact('epis', 'busca'));
     }
 
 

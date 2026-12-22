@@ -15,6 +15,16 @@
             <p><?= htmlspecialchars(session('sucesso')) ?></p>
             <?php } ?>
 
+            <form action="{{ route('gerenciarfun') }}" method="GET" class="barra-pesquisa">
+                <input type="text" name="busca" placeholder="Buscar por nome, CPF ou e-mail..."
+                    value="{{ request('busca') }}">
+                <button type="submit">Pesquisar</button>
+
+                @if (request('busca'))
+                    <a href="{{ route('gerenciarfun') }}">Limpar</a>
+                @endif
+            </form>
+
             <?php if ($usuarios->count() > 0) { ?>
             <table border="2">
                 <thead>
@@ -52,14 +62,10 @@
                         <td>
                             <button type="button" onclick="abrirModalEditar(this)"
                                 data-url="<?= route('atualizarfun', $usuario->id_usuario) ?>"
-                                data-nome="<?= ($usuario->nome) ?>"
-                                data-nascimento="<?= ($usuario->data_nascimento) ?>"
-                                data-email="<?= ($usuario->email) ?>"
-                                data-cpf="<?= ($usuario->cpf) ?>"
-                                data-setor="<?= ($usuario->setor) ?>"
-                                data-cargo="<?= ($usuario->cargo) ?>"
-                                data-tipo="<?= ($usuario->tipo_usuario) ?>"
-                                data-status="<?= ($usuario->status) ?>">
+                                data-nome="<?= $usuario->nome ?>" data-nascimento="<?= $usuario->data_nascimento ?>"
+                                data-email="<?= $usuario->email ?>" data-cpf="<?= $usuario->cpf ?>"
+                                data-setor="<?= $usuario->setor ?>" data-cargo="<?= $usuario->cargo ?>"
+                                data-tipo="<?= $usuario->tipo_usuario ?>" data-status="<?= $usuario->status ?>">
                                 Editar funcionario
                             </button>
                             |

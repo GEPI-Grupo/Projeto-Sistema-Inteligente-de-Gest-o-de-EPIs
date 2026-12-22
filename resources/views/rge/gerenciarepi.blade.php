@@ -15,6 +15,18 @@
             <?php } ?>
 
             <?php if ($epis->count() > 0) { ?>
+
+            <form action="{{ route('gerenciarepi') }}" method="GET" class="barra-pesquisa">
+                <input type="text" name="busca" placeholder="Buscar por nome ou CA  ..."
+                    value="{{ request('busca') }}">
+                <button type="submit">Pesquisar</button>
+
+                @if (request('busca'))
+                    <a href="{{ route('gerenciarepi') }}">Limpar</a>
+                @endif
+            </form>
+
+
             <h2>Equipamentos cadastrados</h2>
 
             <?php foreach ($epis as $epi) { ?>
@@ -137,7 +149,7 @@
             <h2>Editar EPI</h2>
 
             <form action="{{ route('atualizarepi', $epi->id_epi) }}" method="POST"
-      onsubmit="return confirm('Tem certeza que deseja salvar as alterações no EPI <?= htmlspecialchars($epi->nome, ENT_QUOTES) ?>?');">
+                onsubmit="return confirm('Tem certeza que deseja salvar as alterações no EPI <?= htmlspecialchars($epi->nome, ENT_QUOTES) ?>?');">
                 @csrf
                 @method('PUT')
 
@@ -168,8 +180,8 @@
 
                 <label for="quantidade_disponivel_<?= $epi->id_epi ?>">Quantidade Disponível</label>
                 <input type="number" id="quantidade_disponivel_<?= $epi->id_epi ?>" name="quantidade_disponivel"
-                    min="0" value="<?= htmlspecialchars($epi->estoques?->first()?->quantidade_disponivel ?? 0) ?>"
-                    required>
+                    min="0"
+                    value="<?= htmlspecialchars($epi->estoques?->first()?->quantidade_disponivel ?? 0) ?>" required>
                 <br><br>
 
                 <label for="quantidade_minima_<?= $epi->id_epi ?>">Quantidade Mínima</label>

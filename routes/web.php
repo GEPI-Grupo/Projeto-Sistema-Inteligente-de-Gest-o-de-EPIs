@@ -25,7 +25,7 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout')->middl
 Route::get('/cadastrar', [CadastrarController::class, 'ShowCadastrar'])->name('cadastro');
 Route::post('/cadastrar/usuario', [CadastrarController::class, 'docadastrar'])->name('cadastrar-usuario');
 Route::post('/cadastrar/epi', [EpiController::class, 'cadastrarEpi'])->name('cadastrar-epi');
-Route::post('/cadastrar/fornecedor', [CadastrarController::class, 'cadastrarFornecedor'])->name('cadastrar-fornecedor');
+Route::post('/cadastrar/fornecedor', [FornecedorController::class, 'cadastrarFornecedor'])->name('cadastrarfornecedor')->middleware('auth');
 
 //rota gerenciar usuarios
 Route::get('/usuarios', [UsuarioController::class, 'index'])->name('usuarios.index')->middleware('auth');
@@ -37,6 +37,7 @@ Route::get('/gerenciarfornece', [FornecedorController::class, 'gerenciarfornece'
 //Rota para atualizar
 Route::put('/usuarios/{id}',[UsuarioController::class, 'atualizarfun'])->name('atualizarfun')->middleware('auth');
 Route::put('/epis/{id}', [EpiController::class, 'atualizarepi'])->name('atualizarepi')->middleware('auth');
+Route::put('/fornecedores/{id}', [FornecedorController::class, 'atualizarFornecedor'])->name('atualizarfor')->middleware('auth');
 
 //Rota para editar
 Route::patch('/usuarios/{id}/status', [UsuarioController::class, 'editarfun'])->name('editarfun')->middleware('auth');

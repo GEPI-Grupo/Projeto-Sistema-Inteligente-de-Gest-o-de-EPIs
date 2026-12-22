@@ -78,6 +78,65 @@
                 <h4>Quantidade Disponível</h4>
                 <p><?= htmlspecialchars($epi->estoque?->quantidade_disponivel ?? 0) ?></p>
             </dialog>
+
+            <dialog id="modalEditar-<?= $epi->id_epi ?>" class="modaleditar">
+
+                <h2>Editar EPI</h2>
+
+                <form action="{{ route('atualizarepi', $epi->id_epi) }}" method="POST"
+                    onsubmit="return confirm('Tem certeza que deseja salvar as alterações no EPI <?= htmlspecialchars($epi->nome, ENT_QUOTES) ?>?');">
+                    @csrf
+                    @method('PUT')
+
+                    <label for="nome_epi_<?= $epi->id_epi ?>">Nome do EPI</label>
+                    <input type="text" id="nome_epi_<?= $epi->id_epi ?>" name="nome_epi" maxlength="100"
+                        value="<?= htmlspecialchars($epi->nome) ?>" required>
+                    <br><br>
+
+                    <label for="ca_<?= $epi->id_epi ?>">CA</label>
+                    <input type="text" id="ca_<?= $epi->id_epi ?>" name="ca" maxlength="20"
+                        value="<?= htmlspecialchars($epi->ca ?? '') ?>">
+                    <br><br>
+
+                    <label for="descricao_<?= $epi->id_epi ?>">Descrição</label>
+                    <input type="text" id="descricao_<?= $epi->id_epi ?>" name="descricao" maxlength="300"
+                        value="<?= htmlspecialchars($epi->descricao) ?>" required>
+                    <br><br>
+
+                    <label for="vida_util_<?= $epi->id_epi ?>">Vida Útil</label>
+                    <input type="text" id="vida_util_<?= $epi->id_epi ?>" name="vida_util" maxlength="100"
+                        value="<?= htmlspecialchars($epi->vida_util) ?>" required>
+                    <br><br>
+
+                    <label for="data_fabricacao_<?= $epi->id_epi ?>">Data de Fabricação</label>
+                    <input type="date" id="data_fabricacao_<?= $epi->id_epi ?>" name="data_fabricacao"
+                        value="<?= htmlspecialchars($epi->data_fabricacao) ?>" required>
+                    <br><br>
+
+                    <label for="quantidade_disponivel_<?= $epi->id_epi ?>">Quantidade Disponível</label>
+                    <input type="number" id="quantidade_disponivel_<?= $epi->id_epi ?>" name="quantidade_disponivel"
+                        min="0"
+                        value="<?= htmlspecialchars($epi->estoques?->first()?->quantidade_disponivel ?? 0) ?>" required>
+                    <br><br>
+
+                    <label for="quantidade_minima_<?= $epi->id_epi ?>">Quantidade Mínima</label>
+                    <input type="number" id="quantidade_minima_<?= $epi->id_epi ?>" name="quantidade_minima"
+                        min="0"
+                        value="<?= htmlspecialchars($epi->estoques?->first()?->quantidade_minima ?? 1) ?>">
+                    <br><br>
+
+                    <label for="localizacao_<?= $epi->id_epi ?>">Localização</label>
+                    <input type="text" id="localizacao_<?= $epi->id_epi ?>" name="localizacao" maxlength="100"
+                        value="<?= htmlspecialchars($epi->estoques?->first()?->localizacao ?? '') ?>" required>
+                    <br><br>
+
+                    <button type="submit">Salvar Alterações</button>
+                    <button type="button" onclick="document.getElementById('modalEditar-<?= $epi->id_epi ?>').close()">
+                        Cancelar
+                    </button>
+                </form>
+            </dialog>
+
             <?php } ?>
 
             <?php } else { ?>
@@ -114,8 +173,8 @@
                     <br><br>
 
                     <label for="vida_util">Vida Útil</label>
-                    <input type="text" id="vida_util" name="vida_util" maxlength="100" placeholder="Ex: 12 meses"
-                        value="{{ old('vida_util') }}" required>
+                    <input type="text" id="vida_util" name="vida_util" maxlength="100"
+                        placeholder="Ex: 12 meses" value="{{ old('vida_util') }}" required>
                     <br><br>
 
                     <label for="data_fabricacao">Data de Fabricação</label>
@@ -144,62 +203,7 @@
                 </form>
             </div>
         </dialog>
-        <dialog id="modalEditar-<?= $epi->id_epi ?>" class="modaleditar">
 
-            <h2>Editar EPI</h2>
-
-            <form action="{{ route('atualizarepi', $epi->id_epi) }}" method="POST"
-                onsubmit="return confirm('Tem certeza que deseja salvar as alterações no EPI <?= htmlspecialchars($epi->nome, ENT_QUOTES) ?>?');">
-                @csrf
-                @method('PUT')
-
-                <label for="nome_epi_<?= $epi->id_epi ?>">Nome do EPI</label>
-                <input type="text" id="nome_epi_<?= $epi->id_epi ?>" name="nome_epi" maxlength="100"
-                    value="<?= htmlspecialchars($epi->nome) ?>" required>
-                <br><br>
-
-                <label for="ca_<?= $epi->id_epi ?>">CA</label>
-                <input type="text" id="ca_<?= $epi->id_epi ?>" name="ca" maxlength="20"
-                    value="<?= htmlspecialchars($epi->ca ?? '') ?>">
-                <br><br>
-
-                <label for="descricao_<?= $epi->id_epi ?>">Descrição</label>
-                <input type="text" id="descricao_<?= $epi->id_epi ?>" name="descricao" maxlength="300"
-                    value="<?= htmlspecialchars($epi->descricao) ?>" required>
-                <br><br>
-
-                <label for="vida_util_<?= $epi->id_epi ?>">Vida Útil</label>
-                <input type="text" id="vida_util_<?= $epi->id_epi ?>" name="vida_util" maxlength="100"
-                    value="<?= htmlspecialchars($epi->vida_util) ?>" required>
-                <br><br>
-
-                <label for="data_fabricacao_<?= $epi->id_epi ?>">Data de Fabricação</label>
-                <input type="date" id="data_fabricacao_<?= $epi->id_epi ?>" name="data_fabricacao"
-                    value="<?= htmlspecialchars($epi->data_fabricacao) ?>" required>
-                <br><br>
-
-                <label for="quantidade_disponivel_<?= $epi->id_epi ?>">Quantidade Disponível</label>
-                <input type="number" id="quantidade_disponivel_<?= $epi->id_epi ?>" name="quantidade_disponivel"
-                    min="0"
-                    value="<?= htmlspecialchars($epi->estoques?->first()?->quantidade_disponivel ?? 0) ?>" required>
-                <br><br>
-
-                <label for="quantidade_minima_<?= $epi->id_epi ?>">Quantidade Mínima</label>
-                <input type="number" id="quantidade_minima_<?= $epi->id_epi ?>" name="quantidade_minima"
-                    min="0" value="<?= htmlspecialchars($epi->estoques?->first()?->quantidade_minima ?? 1) ?>">
-                <br><br>
-
-                <label for="localizacao_<?= $epi->id_epi ?>">Localização</label>
-                <input type="text" id="localizacao_<?= $epi->id_epi ?>" name="localizacao" maxlength="100"
-                    value="<?= htmlspecialchars($epi->estoques?->first()?->localizacao ?? '') ?>" required>
-                <br><br>
-
-                <button type="submit">Salvar Alterações</button>
-                <button type="button" onclick="document.getElementById('modalEditar-<?= $epi->id_epi ?>').close()">
-                    Cancelar
-                </button>
-            </form>
-        </dialog>
     </section>
 </body>
 

@@ -130,7 +130,7 @@
                 <label for="cnpj">CNPJ:</label>
                 <br>
                 <br>
-                <input type="text" name="cnpj" required>
+                <input type="text" name="cnpj" maxlength="14" required>
                 <br>
                 <br>
 

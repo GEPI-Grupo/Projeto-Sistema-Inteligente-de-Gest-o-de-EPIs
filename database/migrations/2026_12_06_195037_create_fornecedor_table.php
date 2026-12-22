@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('cnpj', 14)->unique(); //apenas 14 digitos ex(12345678910111)
             $table->string('telefone', 15);
             $table->string('email')->unique();
+            $table->boolean('status')->default(true);
             $table->timestamps();
         });
     }

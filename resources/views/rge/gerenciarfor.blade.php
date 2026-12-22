@@ -17,6 +17,8 @@
             <form action="{{ route('gerenciarfornece') }}" method="GET" class="barra-pesquisa">
                 <input type="text" name="busca" placeholder="Buscar por nome ou CNPJ ..."
                     value="{{ request('busca') }}">
+                <br>
+                <br>
                 <button type="submit">Pesquisar</button>
 
                 @if (request('busca'))
@@ -50,8 +52,14 @@
                     voltar
                 </button>
                 <h3><?= htmlspecialchars($fornecedor->nome_fornecedor) ?></h3>
+                <br>
+                <br>
                 <p><strong>CNPJ:</strong> <?= htmlspecialchars($fornecedor->cnpj) ?></p>
+                <br>
+                <br>
                 <p><strong>E-mail:</strong> <?= htmlspecialchars($fornecedor->email) ?></p>
+                <br>
+                <br>
                 <p><strong>Telefone:</strong> <?= htmlspecialchars($fornecedor->telefone) ?></p>
             </dialog>
 
@@ -61,20 +69,38 @@
                     @csrf
                     @method('PUT')
                     <label for="nome_fornecedor">Nome do Fornecedor:</label>
+                    <br>
+                    <br>
                     <input type="text" name="nome_fornecedor"
                         value="<?= htmlspecialchars($fornecedor->nome_fornecedor) ?>" required>
+                    <br>
+                    <br>
 
                     <label for="cnpj">CNPJ:</label>
+                    <br>
+                    <br>
                     <input type="text" name="cnpj" value="<?= htmlspecialchars($fornecedor->cnpj) ?>" required>
+                    <br>
+                    <br>
 
                     <label for="email">E-mail:</label>
+                    <br>
+                    <br>
                     <input type="email" name="email" value="<?= htmlspecialchars($fornecedor->email) ?>" required>
+                    <br>
+                    <br>
 
                     <label for="telefone">Telefone:</label>
+                    <br>
+                    <br>
                     <input type="text" name="telefone" value="<?= htmlspecialchars($fornecedor->telefone) ?>"
                         required>
+                    <br>
+                    <br>
 
                     <button type="submit">Atualizar</button>
+                    <br>
+                    <br>
                     <button type="button"
                         onclick="document.getElementById('modalAtualizar-<?= $fornecedor->id_fornecedor ?>').close()">Cancelar</button>
                 </form>
@@ -95,17 +121,31 @@
             <form action="{{ route('cadastrarfornecedor') }}" method="POST">
                 @csrf
                 <label for="nome_fornecedor">Nome do Fornecedor:</label>
+                <br>
+                <br>
                 <input type="text" name="nome_fornecedor" required>
+                <br>
+                <br>
 
                 <label for="cnpj">CNPJ:</label>
+                <br>
+                <br>
                 <input type="text" name="cnpj" required>
+                <br>
+                <br>
 
                 <label for="email">E-mail:</label>
+                <br>
+                <br>
                 <input type="email" name="email" required>
-
+                <br>
+                <br>
                 <label for="telefone">Telefone:</label>
+                <br>
+                <br>
                 <input type="text" name="telefone" required>
-
+                <br>
+                <br>
                 <button type="submit">Cadastrar</button>
                 <button type="button" onclick="document.getElementById('modalCadastrar').close()">Cancelar</button>
             </form>

@@ -73,7 +73,7 @@
                 <p>Entradas, saídas e quantidade</p>
             </a>
 
-            <a href="/movimentacoes" class="menu-card">
+            <a href="{{ route('gerenciarmovimentacao') }}" class="menu-card">
                 <span class="menu-icon">&#128197;</span>
                 <h3>Gerenciar Movimentação</h3>
                 <p>Entregas, devoluções, confirmação e trocas</p>

@@ -8,6 +8,7 @@ use App\Http\Controllers\UsuarioController;
 use App\Http\Controllers\GerenciarusuarioController;
 use App\Http\Controllers\EstoqueController;
 use App\Http\Controllers\FornecedorController; 
+use App\Http\Controllers\MovimentacaoController;
 
 
 

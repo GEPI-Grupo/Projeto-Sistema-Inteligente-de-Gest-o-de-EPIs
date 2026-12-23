@@ -17,9 +17,17 @@ class MovimentacaoEstoque extends Model
         'idEpi',
         'idUsuario',
         'tipo_movimentacao',
+        'quantidade',
+        'data_movimentacao',
         'validade',
         'local_entrega',
         'observacao',
+    ];
+
+    protected $casts = [
+        'quantidade'        => 'integer',
+        'data_movimentacao' => 'date',
+        'validade'          => 'date',
     ];
 
     public function epi(): BelongsTo

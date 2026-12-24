@@ -31,7 +31,7 @@ class MovimentacaoController extends Controller
         $pedidosAbastecimento = PedidoAbastecimento::with(['epi', 'fornecedor'])->where('status', 'pendente')->orderBy('data_limite')->get();
         $pedidosTroca = Pedido_Troca::with(['epi', 'usuario'])->where('status', 'pendente')->orderByDesc('data_solicitacao')->get();
 
-        return view('rge.gerenciarmovimentacoes', compact(
+        return view('rge.gerenciarmovimentacao', compact(
             'movimentacoes',
             'epis',
             'usuarios',

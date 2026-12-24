@@ -47,6 +47,12 @@ Route::patch('/usuarios/{id}/status', [UsuarioController::class, 'editarfun'])->
 //Rota para excluir
 Route::delete('/epis/{id}', [EpiController::class, 'excluirepi'])->name('excluirepi')->middleware('auth');
 
+//Rota para registramento
+Route::post('/movimentacao/registrarentrega', [MovimentacaoController::class, 'registrarentrega'])->name('registrarentrega')->middleware('auth');
+Route::post('/movimentacao/registrardevolucao', [MovimentacaoController::class, 'registrardevolucao'])->name('registrardevolucao')->middleware('auth');
+Route::post('/movimentacao/registrarabastecimento/{id}', [MovimentacaoController::class, 'registrarabastecimento'])->name('registrarabastecimento')->middleware('auth');
+Route::post('/movimentacao/analisartroca/{id}', [MovimentacaoController::class, 'analisartroca'])->name('analisartroca')->middleware('auth');
+
 
 //rota EstoqueController
 Route::get('/estoque', [EstoqueController::class, 'index'])->name('estoque.index')->middleware('auth');

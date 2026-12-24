@@ -29,7 +29,7 @@ Route::post('/cadastrar/epi', [EpiController::class, 'cadastrarEpi'])->name('cad
 Route::post('/cadastrar/fornecedor', [FornecedorController::class, 'cadastrarFornecedor'])->name('cadastrarfornecedor')->middleware('auth');
 
 //rota gerenciar 
-Route::get('/usuarios', [UsuarioController::class, 'index'])->name('usuarios.index')->middleware('auth');
+Route::get('/usuarios', [UsuarioController::class, 'gerenciarfun'])->name('usuarios.index')->middleware('auth');
 Route::post('/usuarios', [UsuarioController::class, 'store'])->name('usuarios.store')->middleware('auth');
 Route::get('/gerenciarfun', [UsuarioController::class, 'gerenciarfun'])->name('gerenciarfun')->middleware('auth');
 Route::get('/gerenciarepi', [EpiController::class, 'gerenciarepi'])->name('gerenciarepi')->middleware('auth');

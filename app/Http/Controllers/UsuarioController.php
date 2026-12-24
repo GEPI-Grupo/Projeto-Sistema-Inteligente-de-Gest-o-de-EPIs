@@ -11,8 +11,11 @@ use App\Models\Fornecedor;
 
 class UsuarioController extends Controller
 {
-
-
+    public function index(Request $request)
+    {
+        return $this->gerenciarfun($request);
+    }
+    
     public function gerenciarfun(Request $request)
     {
         $busca = $request->input('busca');

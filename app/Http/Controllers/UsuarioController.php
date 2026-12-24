@@ -52,7 +52,7 @@ class UsuarioController extends Controller
 
         Usuario::create($dados);
 
-        return redirect()->route('gerenciarfun')->with('sucesso', 'Usuário cadastrado com sucesso!');
+        return redirect()->route('usuarios.index')->with('sucesso', 'Usuário cadastrado com sucesso!');
     }
 
     public function atualizarfun(Request $request, $id)

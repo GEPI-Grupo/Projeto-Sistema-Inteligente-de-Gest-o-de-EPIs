@@ -100,7 +100,7 @@
                 <h2>Cadastrar Novo Funcionário</h2>
                 <button type="button" onclick="document.getElementById('modalcadastrarfun').close()">X</button>
             </div>
-            <form action="{{ route('usuarios.store') }}" method="POST">
+            <form action="{{ route('gerenciarfun') }}" method="POST">
                 @csrf
                 <div>
                     <label for="nome">Nome Completo:</label>

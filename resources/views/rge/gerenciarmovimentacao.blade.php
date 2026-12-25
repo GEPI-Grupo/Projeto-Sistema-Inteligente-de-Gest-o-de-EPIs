@@ -61,11 +61,13 @@
             @csrf
             <label for="funcionario">Funcionário:</label>
             <select name="funcionario_id" id="funcionario" required>
+                <option value="">Selecione um funcionário</option>
                 @foreach ($usuarios as $usuario)
                     <option value="{{ $usuario->id }}">{{ $usuario->nome }}</option>
                 @endforeach
             </select>
             <label for="epi">EPI:</label>
+            <option value="">Selecione um EPI</option>
             <select name="epi_id" id="epi" required>
                 @foreach ($epis as $epi)
                     <option value="{{ $epi->id }}">{{ $epi->nome }}</option>

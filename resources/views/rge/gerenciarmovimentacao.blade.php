@@ -67,8 +67,9 @@
                 @endforeach
             </select>
             <label for="epi">EPI:</label>
-            <option value="">Selecione um EPI</option>
+           
             <select name="epi_id" id="epi" required>
+                <option value="">Selecione um EPI</option>
                 @foreach ($epis as $epi)
                     <option value="{{ $epi->id }}">{{ $epi->nome }}</option>
                 @endforeach

@@ -39,4 +39,8 @@ class Epi extends Model
     {
         return $this->hasMany(PedidoTroca::class, 'idEpi', 'id_epi');
     }
+    public function estoque()
+    {
+        return $this->hasOne(Estoque::class, 'idEpi', 'id_epi');
+    }
 }

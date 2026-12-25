@@ -62,7 +62,7 @@
             <h3>Fazer Entrega</h3>
             <button type="button" onclick="this.closest('dialog').close()">X</button>
         </header>
-        <form action="{{ route('estoque.movimentar') }}" method="POST">
+        <form action="{{ route('registrarentrega') }}" method="POST">
             @csrf
             <input type="hidden" name="tipo_movimentacao" value="Entrega">
             <input type="hidden" name="data_movimentacao" value="{{ date('Y-m-d') }}">
@@ -101,7 +101,7 @@
             <h3>Registrar Devolução</h3>
             <button type="button" onclick="this.closest('dialog').close()">X</button>
         </header>
-        <form action="{{ route('estoque.movimentar') }}" method="POST">
+        <form action="{{ route('registrardevolucao') }}" method="POST">
             @csrf
             <input type="hidden" name="tipo_movimentacao" value="Devolução">
             <input type="hidden" name="data_movimentacao" value="{{ date('Y-m-d') }}">

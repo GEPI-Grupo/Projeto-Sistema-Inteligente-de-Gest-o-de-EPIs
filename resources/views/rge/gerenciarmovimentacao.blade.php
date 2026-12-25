@@ -17,9 +17,12 @@
         <?php } ?>
         <div class="buttonmov">
             <button type="submit" onclick="document.getElementById('fazerentrega').showModal()">Fazer Entrega</button>
-            <button type="submit" onclick="document.getElementById('registrardevolucao').showModal()">Registrar Devolução</button>
-            <button type="submit" onclick="document.getElementById('registrarabastecimento').showModal()">Registrar Abastecimento</button>
-            <button type="submit" onclick="document.getElementById('analisartroca').showModal()">Analisar Troca</button>
+            <button type="submit" onclick="document.getElementById('registrardevolucao').showModal()">Registrar
+                Devolução</button>
+            <button type="submit" onclick="document.getElementById('registrarabastecimento').showModal()">Registrar
+                Abastecimento</button>
+            <button type="submit" onclick="document.getElementById('analisartroca').showModal()">Analisar
+                Troca</button>
         </div>
         <?php if (count($movimentacoes) > 0) { ?>
         <h2>Histórico de Movimentações efeituadas</h2>
@@ -79,12 +82,14 @@
             @csrf
             <label for="funcionario">Funcionário:</label>
             <select name="funcionario_id" id="funcionario" required>
+                <option value="">Selecione um funcionário</option>
                 @foreach ($usuarios as $usuario)
                     <option value="{{ $usuario->id }}">{{ $usuario->nome }}</option>
                 @endforeach
             </select>
             <label for="epi">EPI:</label>
             <select name="epi_id" id="epi" required>
+                <option value="">Selecione um EPI</option>
                 @foreach ($epis as $epi)
                     <option value="{{ $epi->id }}">{{ $epi->nome }}</option>
                 @endforeach

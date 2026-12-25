@@ -71,10 +71,7 @@ class MovimentacaoController extends Controller
                     'confirmacao'  => false,
                 ]);
             });
-        } catch (\RuntimeException $erro) {
-            return back()->withErrors(['entrega' => $erro->getMessage()])->withInput();
         }
-
         return redirect()->route('gerenciarmovimentacao')->with('sucesso', 'Entrega registrada!');
     }
 

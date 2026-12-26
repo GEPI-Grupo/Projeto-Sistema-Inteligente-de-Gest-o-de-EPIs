@@ -21,8 +21,8 @@ class Entrega extends Model
 
     protected $casts = [
         'data_entrega' => 'datatime',
-        'confrimacao' => 'boolean',
-    ]
+        'confirmacao' => 'boolean',
+    ];
 
         public function usuario(): BelongsTo
         {

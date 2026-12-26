@@ -2,9 +2,9 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Elloquent\Attributes\HasFactory;
-use Illuminate\Database\Elloquent\Model;
-use Illuminate\Database\Elloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Attributes\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Entrega extends Model
 {

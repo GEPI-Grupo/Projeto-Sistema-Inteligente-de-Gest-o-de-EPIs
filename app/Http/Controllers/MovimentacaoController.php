@@ -31,7 +31,7 @@ class MovimentacaoController extends Controller
         $pedidosAbastecimento = PedidoAbastecimento::with(['epi', 'fornecedor'])->where('status', 'pendente')->orderBy('data_limite')->get();
         $pedidosTroca = Pedido_Troca::with(['epi', 'usuario'])->where('status', 'pendente')->orderByDesc('data_solicitacao')->get();
 
-        return view('rge.gerenciarmovimentacao', compact('movimentacoes', 'epis', 'usuarios', 'filtro',      'pedidosAbastecimento', 'pedidosTroca'  ));
+        return view('rge.gerenciarmovimentacao', compact('movimentacoes', 'epis', 'usuarios', 'filtro',      'pedidosAbastecimento', 'pedidosTroca'));
     }
 
     public function registrarentrega(Request $request)
@@ -100,16 +100,29 @@ class MovimentacaoController extends Controller
 
             $observacao = "Condição: {$dados['condicao']}" . (!empty($dados['observacao']) ? " - {$dados['observacao']}" : '');
 
-            $this->atualizarEstoqueEMovimentacao(
-                $dados['idEpi'],
-                $dados['idUsuario'],
-                'Devolução',
-                $dados['quantidade'],
-                $dados['data_devolucao'],
-                null,
-                null,
-                $observacao
-            );
+
+            if ($dados['condicao'] === 'Reutilizável') {
+                $this->atualizarEstoqueEMovimentacao(
+                    $dados['idEpi'],
+                    $dados['idUsuario'],
+                    'Devolução',
+                    $dados['quantidade'],
+                    $dados['data_devolucao'],
+                    null,
+                    null,
+                    $observacao
+                );
+            } else {
+
+                MovimentacaoEstoque::create([
+                    'idEpi'             => $dados['idEpi'],
+                    'idUsuario'         => $dados['idUsuario'],
+                    'tipo_movimentacao' => 'Devolução',
+                    'quantidade'        => $dados['quantidade'],
+                    'data_movimentacao' => $dados['data_devolucao'],
+                    'observacao'        => $observacao,
+                ]);
+            }
         });
 
         return redirect()->route('gerenciarmovimentacao')->with('sucesso', 'Devolução registrada!');

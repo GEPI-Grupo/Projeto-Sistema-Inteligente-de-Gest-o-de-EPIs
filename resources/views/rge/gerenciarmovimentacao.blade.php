@@ -125,6 +125,13 @@
             <label for="devolucao_quantidade">Quantidade:</label>
             <input type="number" name="quantidade" id="devolucao_quantidade" min="1" required>
 
+            <label for="devolucao_condicao">Condição:</label>
+            <select name="condicao" id="devolucao_condicao" required>
+                <option value="">Selecione a condição do EPI</option>
+                <option value="Reutilizável">Reutilizável (Readicionado no estoque)</option>
+                <option value="Danificado">Danificado (não adicionar ao estoque)</option>
+            </select>
+
             <button type="submit">Registrar Devolução</button>
             <button type="button" onclick="this.closest('dialog').close()">Cancelar</button>
         </form>

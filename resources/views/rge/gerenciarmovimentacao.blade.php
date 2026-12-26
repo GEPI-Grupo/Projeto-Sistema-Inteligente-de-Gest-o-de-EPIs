@@ -14,6 +14,7 @@
         <div class="alert alert-success">
             {{ session('sucesso') ?? session('success') }}
         </div><?php if ($errors->any()) { ?>
+
         <div class="alert alert-danger">
             <?php foreach ($errors->all() as $erro) { ?>
             <p>{{ $erro }}</p>
@@ -72,7 +73,7 @@
         <form action="{{ route('registrarentrega') }}" method="POST">
             @csrf
             <input type="hidden" name="tipo_movimentacao" value="Entrega">
-            <input type="hidden" name="data_movimentacao" value="{{ date('Y-m-d') }}">
+            <input type="hidden" name="data_entrega" value="{{ date('Y-m-d') }}">
 
             <label for="entrega_usuario">Funcionário:</label>
             <select name="idUsuario" id="entrega_usuario" required>
@@ -111,7 +112,7 @@
         <form action="{{ route('registrardevolucao') }}" method="POST">
             @csrf
             <input type="hidden" name="tipo_movimentacao" value="Devolução">
-            <input type="hidden" name="data_movimentacao" value="{{ date('Y-m-d') }}">
+            <input type="hidden" name="data_devolucao" value="{{ date('Y-m-d') }}">
 
             <label for="devolucao_usuario">Funcionário:</label>
             <select name="idUsuario" id="devolucao_usuario" required>

@@ -13,8 +13,15 @@
         <?php if (session('sucesso') || session('success')) { ?>
         <div class="alert alert-success">
             {{ session('sucesso') ?? session('success') }}
+        </div><?php if ($errors->any()) { ?>
+        <div class="alert alert-danger">
+            <?php foreach ($errors->all() as $erro) { ?>
+            <p>{{ $erro }}</p>
+            <?php } ?>
         </div>
         <?php } ?>
+        <?php } ?>
+
 
         <div class="buttonmov">
             <button type="button" onclick="document.getElementById('fazerentrega').showModal()">Fazer Entrega</button>

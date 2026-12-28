@@ -2,7 +2,7 @@
 
 namespace App\Models;
 
-use App\Model\Item_Devolucao;
+use App\Models\Item_Devolucao;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Model;
@@ -16,7 +16,7 @@ class Devolucao extends Model
     protected $primaryKey = 'id_devolucao';
 
     protected $fillable = [
-        'idUsusario',
+        'idUsuario',
         'data_devolucao',
         'quantidade',
         'condicao',
@@ -24,7 +24,7 @@ class Devolucao extends Model
     ];
 
     protected $casts = [
-        'data_devolucao' => 'datatime',
+        'data_devolucao' => 'datetime',
         'quantidade' => 'integer',
     ];
 

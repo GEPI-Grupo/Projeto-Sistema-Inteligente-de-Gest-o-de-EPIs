@@ -20,7 +20,7 @@ class Entrega extends Model
     ];
 
     protected $casts = [
-        'data_entrega' => 'datatime',
+        'data_entrega' => 'datetime',
         'confirmacao' => 'boolean',
     ];
 

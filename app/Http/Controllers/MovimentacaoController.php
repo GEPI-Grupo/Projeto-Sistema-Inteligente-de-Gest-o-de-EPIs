@@ -82,6 +82,22 @@ class MovimentacaoController extends Controller
             'observacao'     => 'nullable|string|max:150',
         ]);
 
+        $entregue = MovimentacaoEstoque::where('idUsuario', $dados['idUsuario'])
+            ->where('idEpi', $dados['idEpi'])
+            ->where('tipo_movimentacao', 'Entrega')
+            ->sum('quantidade');
+
+        $devolvido = MovimentacaoEstoque::where('idUsuario', $dados['idUsuario'])
+            ->where('idEpi', $dados['idEpi'])
+            ->where('tipo_movimentacao', 'Devolução')
+            ->sum('quantidade');
+
+        $emPosse = $entregue - $devolvido;
+
+        if ($dados['quantidade'] > $emPosse) {
+            return back()->withErrors(['quantidade' => "O funcionário possui apenas {$emPosse} unidade(s) em posse."])->withInput();
+        }
+
         DB::transaction(function () use ($dados) {
             $devolucao = Devolucao::create([
                 'idUsuario'      => $dados['idUsuario'],

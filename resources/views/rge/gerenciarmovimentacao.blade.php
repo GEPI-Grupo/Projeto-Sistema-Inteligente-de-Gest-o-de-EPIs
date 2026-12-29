@@ -172,10 +172,57 @@
                 <button type="button" onclick="this.closest('dialog').close()">Cancelar</button>
             </form>
         </article>
+
         <?php } ?>
         <?php } else { ?>
         <p>Nenhum pedido de abastecimento pendente.</p>
         <?php } ?>
+    </dialog>
+    <dialog>
+        <header class="dialog-header">
+            <h3>Pedidos de Troca Pendentes</h3>
+            <button type="button" onclick="this.closest('dialog').close()">X</button>
+        </header>
+        <?php if ($pedidosTroca->count() > 0) { ?>
+        <?php foreach ($pedidosTroca as $pedido) { ?>
+        <article class="pedido-card">
+            <div class="pedido-info">
+                <strong>Pedido #{{ $pedido->id_pedido_troca }} — {{ $pedido->epi->nome ?? '—' }}</strong>
+                <span>Solicitante: {{ $pedido->usuario->nome ?? '—' }}</span>
+                <span>Qtd: {{ $pedido->quantidade }} un. | Solicitado em:
+                    {{ \Carbon\Carbon::parse($pedido->data_solicitacao)->format('d/m/Y') }}</span>
+            </div>
+
+            <form action="{{ route('analisartroca', $pedido->id_pedido_troca) }}" method="POST"
+                class="pedido-form">
+                @csrf
+                <button type="submit" name="acao" value="aprovar">Aprovar</button>
+                <button type="submit" name="acao" value="rejeitar">Rejeitar</button>
+            </form>
+        </article>
+        <?php } ?>
+        <?php } else { ?>
+        <p>Nenhum pedido de troca pendente.</p>
+        <?php } ?>
+
+        <article>
+            <h3>Historico de trocas </h3>
+            <?php if ($historicoTrocas->count() > 0) { ?>
+            <ul>
+                <?php foreach ($historicoTrocas as $troca) { ?>
+                <li>
+                    <strong>Troca #{{ $troca->id_troca }}</strong>
+                    <span>Solicitante: {{ $troca->usuario->nome ?? '—' }}</span>
+                    <span>Qtd: {{ $troca->quantidade }} un. | Data:
+                        {{ \Carbon\Carbon::parse($troca->data_troca)->format('d/m/Y') }}</span>
+                </li>
+                <?php } ?>
+            </ul>
+            <?php } else { ?>
+            <p>Nenhuma troca registrada.</p>
+            <?php } ?>
+        </article>
+
     </dialog>
 </body>
 

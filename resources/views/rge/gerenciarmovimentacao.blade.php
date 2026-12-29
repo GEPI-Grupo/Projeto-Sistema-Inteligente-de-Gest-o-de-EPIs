@@ -178,7 +178,7 @@
         <p>Nenhum pedido de abastecimento pendente.</p>
         <?php } ?>
     </dialog>
-    <dialog>
+    <dialog class="analisartroca" id="analisartroca">
         <header class="dialog-header">
             <h3>Pedidos de Troca Pendentes</h3>
             <button type="button" onclick="this.closest('dialog').close()">X</button>
